@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Клиенты')}"></head>
+<body class="workspace-body">
+<a href="#main-content" class="skip-link visually-hidden">Перейти к основному содержимому</a>
+
+<div class="workspace-shell">
+    <aside th:replace="~{fragments/layout :: sidebar}"></aside>
+
+    <div class="workspace-main">
+        <div th:replace="~{fragments/layout :: workspaceTopbar}"></div>
+
+        <main id="main-content" tabindex="-1" class="workspace-content">
+            <div th:replace="~{fragments/layout :: alerts}"></div>
+
+            <div class="page-head">
+                <div>
+                    <div class="eyebrow">Учёт</div>
+                    <h1>Клиенты</h1>
+                </div>
+                <a class="btn btn-accent" th:href="@{/clients/new}">Добавить клиента</a>
+            </div>
+
+            <form class="filter-panel" th:action="@{/clients}" method="get" aria-label="Поиск клиентов">
+                <div class="row g-2 align-items-end">
+                    <div class="col-lg-5">
+                        <label class="form-label" for="query">Поиск по ФИО, телефону или почте</label>
+                        <input class="form-control" id="query" name="query" th:value="${query}">
+                    </div>
+                    <div class="col-lg-3">
+                        <label class="form-label" for="sort">Поле сортировки</label>
+                        <select class="form-select" id="sort" name="sort">
+                            <option value="fullName" th:selected="${sort == 'fullName'}">ФИО</option>
+                            <option value="phone" th:selected="${sort == 'phone'}">Телефон</option>
+                            <option value="email" th:selected="${sort == 'email'}">Почта</option>
+                        </select>
+                    </div>
+                    <div class="col-lg-2">
+                        <label class="form-label" for="direction">Порядок</label>
+                        <select class="form-select" id="direction" name="direction">
+                            <option value="asc" th:selected="${direction == 'asc'}">По возрастанию</option>
+                            <option value="desc" th:selected="${direction == 'desc'}">По убыванию</option>
+                        </select>
+                    </div>
+                    <div class="col-lg-2">
+                        <button class="btn btn-primary w-100" type="submit">Применить</button>
+                    </div>
+                </div>
+            </form>
+
+            <div class="card table-panel">
+                <div class="table-wrapper" tabindex="0" role="region" aria-label="База клиентов">
+                    <table class="table table-hover">
+                        <thead>
+                        <tr>
+                            <th scope="col">ФИО</th>
+                            <th scope="col">Телефон</th>
+                            <th scope="col">Почта</th>
+                            <th scope="col">Документ</th>
+                            <th scope="col">Учётная запись</th>
+                            <th scope="col">Действия</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="client : ${clients}">
+                            <td><strong th:text="${client.fullName}"></strong></td>
+                            <td th:text="${client.phone}"></td>
+                            <td th:text="${client.email}"></td>
+                            <td th:text="${client.documentNumber ?: 'Не указан'}"></td>
+                            <td th:text="${client.user == null ? 'Нет' : client.user.username}"></td>
+                            <td>
+                                <div class="action-group">
+                                    <a class="btn btn-sm btn-outline-primary" th:href="@{/clients/{id}/edit(id=${client.id})}">Изменить</a>
+                                    <form th:if="${admin}" th:action="@{/clients/{id}/delete(id=${client.id})}" method="post">
+                                        <button class="btn btn-sm btn-outline-danger" type="submit">Удалить</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="empty-state" th:if="${clients.isEmpty()}">Клиенты не найдены</div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

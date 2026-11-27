@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Ошибка операции')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main id="main-content" tabindex="-1" class="container">
+    <div class="auth-wrap">
+        <div class="card">
+            <div class="card-body p-4">
+                <div class="eyebrow">Сообщение системы</div>
+                <h1 class="h3 mt-1" th:text="${errorTitle}">Операция не выполнена</h1>
+                <p class="muted" th:text="${errorMessage}">Проверьте данные.</p>
+                <div class="action-group mt-3">
+                    <a class="btn btn-primary" th:href="@{/catalog}">Открыть каталог</a>
+                    <a class="btn btn-outline-secondary" th:href="@{/dashboard}">На главную</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

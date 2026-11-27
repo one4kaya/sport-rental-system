@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${itemId == null ? 'Новый инвентарь' : 'Изменение инвентаря'})}"></head>
+<body class="workspace-body">
+<a href="#main-content" class="skip-link visually-hidden">Перейти к основному содержимому</a>
+
+<div class="workspace-shell">
+    <aside th:replace="~{fragments/layout :: sidebar}"></aside>
+
+    <div class="workspace-main">
+        <div th:replace="~{fragments/layout :: workspaceTopbar}"></div>
+
+        <main id="main-content" tabindex="-1" class="workspace-content">
+            <div class="page-head">
+                <div>
+                    <div class="eyebrow">Справочник</div>
+                    <h1 th:text="${itemId == null ? 'Добавление инвентаря' : 'Карточка инвентаря'}">Инвентарь</h1>
+                </div>
+            </div>
+
+            <div class="card form-card ms-0">
+                <div class="card-body p-4">
+                    <div class="alert alert-danger" role="alert" th:each="error : ${#fields.globalErrors()}" th:text="${error}"></div>
+
+                    <form th:action="${itemId == null} ? @{/equipment} : @{/equipment/{id}(id=${itemId})}" th:object="${equipmentForm}" method="post">
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <label class="form-label required" for="inventoryNumber">Инвентарный номер</label>
+                                <input class="form-control" th:field="*{inventoryNumber}" th:readonly="${itemId != null}" th:errorclass="is-invalid" required>
+                                <div class="invalid-feedback" th:errors="*{inventoryNumber}"></div>
+                            </div>
+                            <div class="col-md-8">
+                                <label class="form-label required" for="name">Наименование</label>
+                                <input class="form-control" th:field="*{name}" th:errorclass="is-invalid" required>
+                                <div class="invalid-feedback" th:errors="*{name}"></div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label required" for="categoryId">Категория</label>
+                                <select class="form-select" th:field="*{categoryId}" th:errorclass="is-invalid" required>
+                                    <option value="">Выберите</option>
+                                    <option th:each="category : ${categories}" th:value="${category.id}" th:text="${category.name}"></option>
+                                </select>
+                                <div class="invalid-feedback" th:errors="*{categoryId}"></div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label required" for="status">Доступность</label>
+                                <select class="form-select" th:field="*{status}" th:errorclass="is-invalid" required>
+                                    <option th:each="status : ${statuses}" th:if="${status.name() != 'RENTED'}" th:value="${status}" th:text="${status.displayName}"></option>
+                                </select>
+                                <div class="invalid-feedback" th:errors="*{status}"></div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label required" for="hourlyRate">Тариф, ₽/час</label>
+                                <input class="form-control" type="number" min="0.01" step="0.01" th:field="*{hourlyRate}" th:errorclass="is-invalid" required>
+                                <div class="invalid-feedback" th:errors="*{hourlyRate}"></div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label required" for="deposit">Залог, ₽</label>
+                                <input class="form-control" type="number" min="0" step="0.01" th:field="*{deposit}" th:errorclass="is-invalid" required>
+                                <div class="invalid-feedback" th:errors="*{deposit}"></div>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label required" for="conditionNote">Техническое состояние</label>
+                                <textarea class="form-control" rows="3" th:field="*{conditionNote}" th:errorclass="is-invalid" required></textarea>
+                                <div class="invalid-feedback" th:errors="*{conditionNote}"></div>
+                            </div>
+                        </div>
+                        <div class="mt-4 action-group">
+                            <button class="btn btn-accent" type="submit">Сохранить</button>
+                            <a class="btn btn-outline-secondary" th:href="@{/catalog}">Отмена</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

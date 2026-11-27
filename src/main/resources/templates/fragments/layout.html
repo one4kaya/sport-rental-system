@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="YouRent — онлайн-бронирование спортивного инвентаря в пункте проката. Велосипеды, горные лыжи, сноуборды, сапборды и туристическое снаряжение с прозрачным почасовым тарифом.">
+    <meta property="og:title" th:content="${title + ' | YouRent'}">
+    <meta property="og:description" content="Онлайн-бронирование спортивного инвентаря с оплатой и прозрачным расчётом аренды.">
+    <meta property="og:type" content="website">
+    <title th:text="${title + ' | YouRent'}">YouRent</title>
+    <link rel="stylesheet" th:href="@{/css/vendor/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+
+<!-- Логотип-монограмма YR -->
+<svg th:fragment="logoMark" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M4 4l5.5 8.2V20M15 4l-5.5 8.2" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M13.5 11.5h3.2a3.3 3.3 0 0 1 0 6.6h-3.2M16.5 18.1L20 20" stroke="#D95D24" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+
+<header th:fragment="header" class="site-header">
+    <a href="#main-content" class="skip-link visually-hidden">Перейти к основному содержимому</a>
+    <div class="container">
+        <nav class="nav-shell" aria-label="Основная навигация">
+            <a class="navbar-brand" th:href="@{/}">
+                <span class="brand-mark"><svg th:replace="~{fragments/layout :: logoMark}"></svg></span>
+                <span>YouRent</span>
+            </a>
+            <div class="nav-links">
+                <a class="nav-link" th:classappend="${currentPath == '/catalog' ? 'is-active' : ''}" th:attr="aria-current=${currentPath == '/catalog' ? 'page' : null}" th:href="@{/catalog}">Каталог</a>
+                <a class="nav-link" th:if="${authenticated}" th:classappend="${currentPath == '/dashboard' ? 'is-active' : ''}" th:attr="aria-current=${currentPath == '/dashboard' ? 'page' : null}" th:href="@{/dashboard}">Кабинет</a>
+                <a class="nav-link" th:if="${authenticated}" th:classappend="${#strings.startsWith(currentPath, '/rentals') ? 'is-active' : ''}" th:attr="aria-current=${#strings.startsWith(currentPath, '/rentals') ? 'page' : null}" th:href="@{/rentals}">Аренды</a>
+                <a class="nav-link" th:if="${authenticated}" th:classappend="${#strings.startsWith(currentPath, '/bookings') ? 'is-active' : ''}" th:attr="aria-current=${#strings.startsWith(currentPath, '/bookings') ? 'page' : null}" th:href="@{/bookings}">Заявки</a>
+                <a class="nav-link" th:if="${staff}" th:classappend="${#strings.startsWith(currentPath, '/clients') ? 'is-active' : ''}" th:attr="aria-current=${#strings.startsWith(currentPath, '/clients') ? 'page' : null}" th:href="@{/clients}">Клиенты</a>
+                <a class="nav-link" th:if="${admin}" th:classappend="${#strings.startsWith(currentPath, '/admin') ? 'is-active' : ''}" th:attr="aria-current=${#strings.startsWith(currentPath, '/admin') ? 'page' : null}" th:href="@{/admin/users}">Пользователи</a>
+                <a class="nav-link" th:classappend="${currentPath == '/about' ? 'is-active' : ''}" th:attr="aria-current=${currentPath == '/about' ? 'page' : null}" th:href="@{/about}">О проекте</a>
+                <a class="btn btn-primary btn-sm" th:if="${!authenticated}" th:href="@{/login}">Войти</a>
+                <form th:if="${authenticated}" th:action="@{/logout}" method="post">
+                    <button class="btn btn-light btn-sm" type="submit" th:text="'Выйти · ' + ${currentUsername}">Выйти</button>
+                </form>
+            </div>
+            <button type="button" id="drawer-open" class="nav-mobile-trigger" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav-drawer">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+                <span>Меню</span>
+            </button>
+        </nav>
+    </div>
+
+    <dialog class="Drawer" id="nav-drawer" aria-label="Мобильное меню">
+        <div class="Drawer-scroller">
+            <nav class="Drawer-sheet" aria-label="Мобильная навигация">
+                <div class="Drawer-head">
+                    <a class="navbar-brand" th:href="@{/}"><span class="brand-mark"><svg th:replace="~{fragments/layout :: logoMark}"></svg></span><span>YouRent</span></a>
+                    <button type="button" id="drawer-close" class="Drawer-close" aria-label="Закрыть меню">✕</button>
+                </div>
+                <div class="Drawer-nav">
+                    <a th:href="@{/}" th:classappend="${currentPath == '/' ? 'is-active' : ''}">Главная</a>
+                    <a th:href="@{/catalog}" th:classappend="${currentPath == '/catalog' ? 'is-active' : ''}">Каталог инвентаря</a>
+                    <a th:if="${authenticated}" th:href="@{/dashboard}" th:classappend="${currentPath == '/dashboard' ? 'is-active' : ''}">Личный кабинет</a>
+                    <a th:if="${authenticated}" th:href="@{/rentals}" th:classappend="${#strings.startsWith(currentPath, '/rentals') ? 'is-active' : ''}">Аренды</a>
+                    <a th:if="${authenticated}" th:href="@{/bookings}" th:classappend="${#strings.startsWith(currentPath, '/bookings') ? 'is-active' : ''}">Заявки</a>
+                    <a th:if="${staff}" th:href="@{/clients}" th:classappend="${#strings.startsWith(currentPath, '/clients') ? 'is-active' : ''}">Клиенты</a>
+                    <a th:if="${admin}" th:href="@{/admin/users}" th:classappend="${#strings.startsWith(currentPath, '/admin') ? 'is-active' : ''}">Пользователи</a>
+                    <a th:href="@{/about}" th:classappend="${currentPath == '/about' ? 'is-active' : ''}">О проекте</a>
+                    <a th:if="${!authenticated}" th:href="@{/login}">Войти</a>
+                    <a th:if="${!authenticated}" th:href="@{/register}">Регистрация</a>
+                    <form th:if="${authenticated}" th:action="@{/logout}" method="post">
+                        <button type="submit" th:text="'Выйти (' + ${currentUsername} + ')'">Выйти</button>
+                    </form>
+                </div>
+            </nav>
+        </div>
+    </dialog>
+</header>
+
+<aside th:fragment="sidebar" class="workspace-sidebar" aria-label="Навигация рабочего места">
+    <div class="sidebar-brand">
+        <a class="navbar-brand" th:href="@{/}">
+            <span class="brand-mark"><svg th:replace="~{fragments/layout :: logoMark}"></svg></span>
+            <span>YouRent</span>
+        </a>
+        <span class="sidebar-role" th:text="${admin ? 'Админ' : 'Сотрудник'}">Сотрудник</span>
+    </div>
+
+    <div class="sidebar-section-label">Операции</div>
+    <nav class="sidebar-nav" aria-label="Основные разделы">
+        <a class="sidebar-link" th:href="@{/dashboard}" th:classappend="${currentPath == '/dashboard' ? 'is-active' : ''}" th:attr="aria-current=${currentPath == '/dashboard' ? 'page' : null}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+            <span>Статистика и обзор</span>
+        </a>
+        <a class="sidebar-link" th:href="@{/rentals}" th:classappend="${#strings.startsWith(currentPath, '/rentals') ? 'is-active' : ''}" th:attr="aria-current=${#strings.startsWith(currentPath, '/rentals') ? 'page' : null}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg>
+            <span>Выдача и возврат</span>
+        </a>
+        <a class="sidebar-link" th:href="@{/bookings}" th:classappend="${#strings.startsWith(currentPath, '/bookings') ? 'is-active' : ''}" th:attr="aria-current=${#strings.startsWith(currentPath, '/bookings') ? 'page' : null}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            <span>Заявки клиентов</span>
+        </a>
+        <a class="sidebar-link" th:href="@{/clients}" th:classappend="${#strings.startsWith(currentPath, '/clients') ? 'is-active' : ''}" th:attr="aria-current=${#strings.startsWith(currentPath, '/clients') ? 'page' : null}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75M21 21v-2a4 4 0 0 0-3-3.85"/></svg>
+            <span>Клиенты</span>
+        </a>
+    </nav>
+
+    <div class="sidebar-section-label mt-3">Справочники</div>
+    <nav class="sidebar-nav" aria-label="Управление фондом">
+        <a class="sidebar-link" th:href="@{/catalog}" th:classappend="${currentPath == '/catalog' ? 'is-active' : ''}" th:attr="aria-current=${currentPath == '/catalog' ? 'page' : null}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+            <span>Каталог инвентаря</span>
+        </a>
+        <a class="sidebar-link" th:if="${admin}" th:href="@{/equipment/new}" th:classappend="${#strings.startsWith(currentPath, '/equipment') ? 'is-active' : ''}" th:attr="aria-current=${#strings.startsWith(currentPath, '/equipment') ? 'page' : null}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+            <span>Добавить инвентарь</span>
+        </a>
+        <a class="sidebar-link" th:if="${admin}" th:href="@{/admin/users}" th:classappend="${#strings.startsWith(currentPath, '/admin') ? 'is-active' : ''}" th:attr="aria-current=${#strings.startsWith(currentPath, '/admin') ? 'page' : null}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2l7 4v6c0 5-3.5 9-7 10-3.5-1-7-5-7-10V6l7-4z"/></svg>
+            <span>Пользователи и роли</span>
+        </a>
+    </nav>
+
+    <div class="sidebar-footer">
+        <div class="sidebar-user">
+            <div class="sidebar-avatar" aria-hidden="true" th:text="${#strings.toUpperCase(#strings.substring(currentUsername, 0, 1))}">U</div>
+            <div>
+                <div class="sidebar-username" th:text="${currentUsername}">employee</div>
+                <div class="sidebar-userrole" th:text="${admin ? 'Администратор' : 'Сотрудник пункта'}">Сотрудник</div>
+            </div>
+        </div>
+        <div class="d-grid gap-2">
+            <a class="btn btn-light btn-sm" th:href="@{/}">На витрину</a>
+            <form th:action="@{/logout}" method="post">
+                <button class="btn btn-outline-secondary btn-sm w-100" type="submit">Выйти</button>
+            </form>
+        </div>
+    </div>
+</aside>
+
+<div th:fragment="workspaceTopbar" class="workspace-topbar">
+    <a class="navbar-brand" th:href="@{/dashboard}"><span class="brand-mark"><svg th:replace="~{fragments/layout :: logoMark}"></svg></span><span>YouRent</span></a>
+    <button type="button" id="drawer-open" class="nav-mobile-trigger d-inline-flex" aria-label="Открыть меню рабочего места" aria-expanded="false" aria-controls="nav-drawer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <span>Меню</span>
+    </button>
+    <dialog class="Drawer" id="nav-drawer" aria-label="Меню рабочего места">
+        <div class="Drawer-scroller">
+            <nav class="Drawer-sheet" aria-label="Мобильная навигация рабочего места">
+                <div class="Drawer-head">
+                    <span class="navbar-brand"><span class="brand-mark"><svg th:replace="~{fragments/layout :: logoMark}"></svg></span><span>YouRent</span></span>
+                    <button type="button" id="drawer-close" class="Drawer-close" aria-label="Закрыть меню">✕</button>
+                </div>
+                <div class="Drawer-nav">
+                    <a th:href="@{/dashboard}" th:classappend="${currentPath == '/dashboard' ? 'is-active' : ''}">Статистика и обзор</a>
+                    <a th:href="@{/rentals}" th:classappend="${#strings.startsWith(currentPath, '/rentals') ? 'is-active' : ''}">Выдача и возврат</a>
+                    <a th:href="@{/bookings}" th:classappend="${#strings.startsWith(currentPath, '/bookings') ? 'is-active' : ''}">Заявки клиентов</a>
+                    <a th:href="@{/clients}" th:classappend="${#strings.startsWith(currentPath, '/clients') ? 'is-active' : ''}">Клиенты</a>
+                    <a th:href="@{/catalog}" th:classappend="${currentPath == '/catalog' ? 'is-active' : ''}">Каталог инвентаря</a>
+                    <a th:if="${admin}" th:href="@{/equipment/new}">Добавить инвентарь</a>
+                    <a th:if="${admin}" th:href="@{/admin/users}" th:classappend="${#strings.startsWith(currentPath, '/admin') ? 'is-active' : ''}">Пользователи и роли</a>
+                    <a th:href="@{/}">На витрину</a>
+                    <form th:action="@{/logout}" method="post">
+                        <button type="submit" th:text="'Выйти (' + ${currentUsername} + ')'">Выйти</button>
+                    </form>
+                </div>
+            </nav>
+        </div>
+    </dialog>
+</div>
+
+<div th:fragment="alerts" class="alerts">
+    <div class="alert alert-success" role="status" th:if="${successMessage}" th:text="${successMessage}"></div>
+    <div class="alert alert-danger" role="alert" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+</div>
+
+<footer th:fragment="footer" class="site-footer">
+    <div class="container footer-content">
+        <span>YouRent · пункт проката спортивного инвентаря</span>
+        <nav class="footer-links" aria-label="Навигация в подвале">
+            <a th:href="@{/}">Главная</a>
+            <a th:href="@{/catalog}">Каталог</a>
+            <a th:href="@{/about}">О проекте</a>
+            <a th:if="${!authenticated}" th:href="@{/login}">Вход</a>
+            <a th:if="${authenticated}" th:href="@{/dashboard}">Кабинет</a>
+        </nav>
+    </div>
+</footer>
+
+<th:block th:fragment="scripts">
+    <script th:src="@{/js/vendor/bootstrap.bundle.min.js}" defer></script>
+    <script th:src="@{/js/app.js}" defer></script>
+</th:block>
+</body>
+</html>

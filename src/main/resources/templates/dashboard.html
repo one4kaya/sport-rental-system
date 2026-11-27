@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Статистика и панель управления')}"></head>
+<body class="workspace-body">
+<a href="#main-content" class="skip-link visually-hidden">Перейти к основному содержимому</a>
+
+<div class="workspace-shell">
+    <aside th:replace="~{fragments/layout :: sidebar}"></aside>
+
+    <div class="workspace-main">
+        <div th:replace="~{fragments/layout :: workspaceTopbar}"></div>
+
+        <main id="main-content" tabindex="-1" class="workspace-content">
+            <div th:replace="~{fragments/layout :: alerts}"></div>
+
+            <div class="page-head">
+                <div>
+                    <div class="eyebrow">Рабочее место</div>
+                    <h1>Статистика и обзор</h1>
+                </div>
+                <div class="action-group">
+                    <a class="btn btn-outline-primary" th:href="@{/clients/new}">Новый клиент</a>
+                    <a class="btn btn-accent" th:href="@{/rentals/new}">Оформить выдачу</a>
+                </div>
+            </div>
+
+            <div class="row g-3 mb-4">
+                <div class="col-6 col-xl-3">
+                    <div class="metric-card">
+                        <div class="metric" th:text="${stats.totalItems}">10</div>
+                        <div class="metric-label">Единиц в справочнике</div>
+                    </div>
+                </div>
+                <div class="col-6 col-xl-3">
+                    <div class="metric-card">
+                        <div class="metric" th:text="${stats.availableItems}">8</div>
+                        <div class="metric-label">Доступно к выдаче</div>
+                    </div>
+                </div>
+                <div class="col-6 col-xl-3">
+                    <div class="metric-card">
+                        <div class="metric" th:text="${stats.activeRentals}">1</div>
+                        <div class="metric-label">Активных аренд</div>
+                    </div>
+                </div>
+                <div class="col-6 col-xl-3">
+                    <div class="metric-card">
+                        <div class="metric metric-accent" th:text="${stats.revenue + ' ₽'}">0 ₽</div>
+                        <div class="metric-label">Общая выручка</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4 mb-4">
+                <div class="col-lg-7">
+                    <div class="card table-panel h-100">
+                        <div class="card-body pb-2 d-flex justify-content-between align-items-center">
+                            <h2 class="h5 mb-0">Последние операции</h2>
+                            <a class="btn btn-light btn-sm" th:href="@{/rentals}">Все аренды</a>
+                        </div>
+                        <div class="table-wrapper" tabindex="0" role="region" aria-label="Последние операции проката">
+                            <table class="table table-hover">
+                                <thead>
+                                <tr>
+                                    <th scope="col">Начало</th>
+                                    <th scope="col">Клиент</th>
+                                    <th scope="col">Инвентарь</th>
+                                    <th scope="col">Статус</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr th:each="rental : ${recentRentals}">
+                                    <td th:text="${#temporals.format(rental.startAt, 'dd.MM.yyyy HH:mm')}"></td>
+                                    <td th:text="${rental.client.fullName}"></td>
+                                    <td th:text="${rental.item.name}"></td>
+                                    <td><span class="badge-status" th:classappend="'status-' + ${#strings.toLowerCase(rental.status.name())}" th:text="${rental.status.displayName}"></span></td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="empty-state" th:if="${recentRentals.isEmpty()}">Операций пока не было</div>
+                    </div>
+                </div>
+
+                <div class="col-lg-5">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h2 class="h5">Состояние инвентаря</h2>
+                            <p class="small muted">Распределение фонда по текущим статусам</p>
+                            <div class="chart-box">
+                                <canvas id="equipment-chart" data-chart-type="doughnut" aria-label="Диаграмма состояния инвентаря"></canvas>
+                            </div>
+                            <div class="chart-data" data-chart-values="equipment-chart">
+                                <span th:each="point : ${stats.equipmentValues}" th:attr="data-label=${point.label},data-value=${point.value}"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h2 class="h5">Выручка по категориям</h2>
+                    <p class="small muted">Аренда и пени по завершённым операциям, ₽</p>
+                    <div class="chart-box">
+                        <canvas id="revenue-chart" data-chart-type="bar" aria-label="Диаграмма выручки по категориям"></canvas>
+                    </div>
+                    <div class="chart-data" data-chart-values="revenue-chart">
+                        <span th:each="point : ${stats.revenueValues}" th:attr="data-label=${point.label},data-value=${point.value}"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-6 col-md-4 col-xl">
+                    <div class="metric-card">
+                        <div class="metric" th:text="${stats.totalUsers}">3</div>
+                        <div class="metric-label">Пользователей системы</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-xl">
+                    <div class="metric-card">
+                        <div class="metric" th:text="${stats.clients}">2</div>
+                        <div class="metric-label">Клиентов в базе</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-xl">
+                    <div class="metric-card">
+                        <div class="metric" th:text="${stats.pendingBookings}">0</div>
+                        <div class="metric-label">Броней ожидают оплаты</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-6 col-xl">
+                    <div class="metric-card">
+                        <div class="metric" th:text="${#numbers.formatDecimal(stats.averageWaitHours, 1, 1)}">0,0</div>
+                        <div class="metric-label">Среднее ожидание выдачи, ч</div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-xl">
+                    <div class="metric-card">
+                        <div class="metric" th:text="${stats.maintenanceItems}">0</div>
+                        <div class="metric-label">На обслуживании</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+<script th:src="@{/js/vendor/chart.umd.min.js}" defer></script>
+<script th:src="@{/js/charts.js}" defer></script>
+</body>
+</html>

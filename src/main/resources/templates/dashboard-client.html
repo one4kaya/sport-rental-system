@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Личный кабинет')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main id="main-content" tabindex="-1" class="container">
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+
+    <div class="page-head">
+        <div>
+            <div class="eyebrow">Личный кабинет</div>
+            <h1>Мои аренды и заявки</h1>
+        </div>
+        <div class="action-group">
+            <a class="btn btn-outline-primary" th:href="@{/catalog}">Каталог</a>
+            <a class="btn btn-accent" th:href="@{/bookings/new}">Новая заявка</a>
+        </div>
+    </div>
+
+    <div class="card table-panel mb-5">
+        <div class="card-body pb-2">
+            <h2 class="h5 mb-0">История и текущие аренды</h2>
+        </div>
+        <div class="table-wrapper" tabindex="0" role="region" aria-label="Мои аренды">
+            <table class="table table-hover">
+                <thead>
+                <tr>
+                    <th scope="col">Инвентарь</th>
+                    <th scope="col">Начало</th>
+                    <th scope="col">Вернуть до</th>
+                    <th scope="col">Статус</th>
+                    <th scope="col">Сумма, ₽</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="rental : ${rentals}">
+                    <td>
+                        <strong th:text="${rental.item.name}"></strong>
+                        <div class="small muted" th:text="${rental.item.inventoryNumber}"></div>
+                    </td>
+                    <td th:text="${#temporals.format(rental.startAt, 'dd.MM.yyyy HH:mm')}"></td>
+                    <td th:text="${#temporals.format(rental.dueAt, 'dd.MM.yyyy HH:mm')}"></td>
+                    <td><span class="badge-status" th:classappend="'status-' + ${#strings.toLowerCase(rental.status.name())}" th:text="${rental.status.displayName}"></span></td>
+                    <td th:text="${rental.status.name() == 'RETURNED' ? rental.totalAmount : 'В процессе'}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="empty-state" th:if="${rentals.isEmpty()}">
+            У вас пока нет аренд. Выберите снаряжение в каталоге и оформите заявку.
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h4 mb-0">Мои заявки</h2>
+        <a class="btn btn-light btn-sm" th:href="@{/bookings}">Все заявки</a>
+    </div>
+    <div class="card table-panel mb-4">
+        <div class="table-wrapper" tabindex="0" role="region" aria-label="Мои заявки на прокат">
+            <table class="table table-hover">
+                <thead>
+                <tr>
+                    <th scope="col">Инвентарь</th>
+                    <th scope="col">Начало</th>
+                    <th scope="col">Длительность</th>
+                    <th scope="col">Статус</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="booking : ${bookings}">
+                    <td th:text="${booking.item.name}"></td>
+                    <td th:text="${#temporals.format(booking.desiredStartAt, 'dd.MM.yyyy HH:mm')}"></td>
+                    <td th:text="${booking.durationHours + ' ч.'}"></td>
+                    <td><span class="badge-status" th:classappend="'status-' + ${#strings.toLowerCase(booking.status.name())}" th:text="${booking.status.displayName}"></span></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="empty-state" th:if="${bookings.isEmpty()}">Заявок пока нет</div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

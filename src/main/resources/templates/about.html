@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('О проекте и авторе')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main id="main-content" tabindex="-1" class="container">
+    <div class="page-head">
+        <div>
+            <div class="eyebrow">Сведения о системе</div>
+            <h1>О проекте «YouRent»</h1>
+        </div>
+    </div>
+
+    <div class="card form-card">
+        <div class="card-body p-4">
+            <h2 class="h4">Николаев Тимофей Сергеевич</h2>
+            <p class="muted">
+                Студент группы ТРПО24-2<br>
+                Факультет информационных технологий и анализа больших данных<br>
+                Финансовый университет при Правительстве Российской Федерации
+            </p>
+            <hr>
+            <p>Веб-приложение разработано в рамках дисциплины «Современные технологии программирования» по теме «Информационно-справочная система пункта проката спортивного инвентаря».</p>
+            <p><strong>Период разработки:</strong> 26.11.2026–27.11.2026.</p>
+            <p><strong>Стек и архитектура:</strong> Java 21, Spring Boot 4.1 (Spring MVC, Spring Data JPA, Spring Security), Thymeleaf, PostgreSQL 18, миграции Flyway, интеграция приёма платежей через API ЮKassa с идемпотентной обработкой уведомлений, визуализация аналитики на Chart.js и модульное тестирование на JUnit 5.</p>
+            <p class="mb-1"><strong>Контакт:</strong> <a href="mailto:timonniko@yandex.ru">timonniko@yandex.ru</a></p>
+            <p class="mb-0"><strong>Исходный код:</strong> <a href="https://github.com/one4kaya/java" rel="noopener noreferrer">github.com/one4kaya/java</a></p>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

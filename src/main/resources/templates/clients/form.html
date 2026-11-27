@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${clientId == null ? 'Новый клиент' : 'Данные клиента'})}"></head>
+<body class="workspace-body">
+<a href="#main-content" class="skip-link visually-hidden">Перейти к основному содержимому</a>
+
+<div class="workspace-shell">
+    <aside th:replace="~{fragments/layout :: sidebar}"></aside>
+
+    <div class="workspace-main">
+        <div th:replace="~{fragments/layout :: workspaceTopbar}"></div>
+
+        <main id="main-content" tabindex="-1" class="workspace-content">
+            <div class="page-head">
+                <div>
+                    <div class="eyebrow">Учёт клиентов</div>
+                    <h1 th:text="${clientId == null ? 'Новый клиент' : 'Данные клиента'}">Клиент</h1>
+                </div>
+            </div>
+
+            <div class="card form-card ms-0">
+                <div class="card-body p-4">
+                    <div class="alert alert-danger" role="alert" th:each="error : ${#fields.globalErrors()}" th:text="${error}"></div>
+
+                    <form th:action="${clientId == null} ? @{/clients} : @{/clients/{id}(id=${clientId})}" th:object="${clientForm}" method="post">
+                        <div class="mb-3">
+                            <label class="form-label required" for="fullName">ФИО</label>
+                            <input class="form-control" th:field="*{fullName}" th:errorclass="is-invalid" autocomplete="name" required>
+                            <div class="invalid-feedback" th:errors="*{fullName}"></div>
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label required" for="phone">Телефон</label>
+                                <input class="form-control" th:field="*{phone}" th:errorclass="is-invalid" autocomplete="tel" required>
+                                <div class="invalid-feedback" th:errors="*{phone}"></div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label required" for="email">Электронная почта</label>
+                                <input class="form-control" type="email" th:field="*{email}" th:errorclass="is-invalid" autocomplete="email" required>
+                                <div class="invalid-feedback" th:errors="*{email}"></div>
+                            </div>
+                        </div>
+                        <div class="my-3">
+                            <label class="form-label" for="documentNumber">Документ, серия и номер</label>
+                            <input class="form-control" th:field="*{documentNumber}" th:errorclass="is-invalid">
+                            <div class="invalid-feedback" th:errors="*{documentNumber}"></div>
+                        </div>
+                        <div class="action-group">
+                            <button class="btn btn-accent" type="submit">Сохранить</button>
+                            <a class="btn btn-outline-secondary" th:href="@{/clients}">Отмена</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

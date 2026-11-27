@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Оформление выдачи')}"></head>
+<body class="workspace-body">
+<a href="#main-content" class="skip-link visually-hidden">Перейти к основному содержимому</a>
+
+<div class="workspace-shell">
+    <aside th:replace="~{fragments/layout :: sidebar}"></aside>
+
+    <div class="workspace-main">
+        <div th:replace="~{fragments/layout :: workspaceTopbar}"></div>
+
+        <main id="main-content" tabindex="-1" class="workspace-content">
+            <div class="page-head">
+                <div>
+                    <div class="eyebrow">Новая операция</div>
+                    <h1>Выдача инвентаря</h1>
+                </div>
+            </div>
+
+            <div class="card form-card ms-0">
+                <div class="card-body p-4">
+                    <div class="alert alert-danger" role="alert" th:each="error : ${#fields.globalErrors()}" th:text="${error}"></div>
+
+                    <form th:action="@{/rentals}" th:object="${rentalForm}" method="post">
+                        <div class="mb-3">
+                            <label class="form-label" for="bookingId">Оплаченная бронь</label>
+                            <select class="form-select" th:field="*{bookingId}">
+                                <option value="">Без брони</option>
+                                <option th:each="booking : ${approvedBookings}" th:value="${booking.id}" th:text="|Бронь №${booking.id} · ${booking.client.fullName} · ${booking.item.name} · ${#temporals.format(booking.desiredStartAt, 'dd.MM.yyyy HH:mm')}|"></option>
+                            </select>
+                            <div class="form-text">При выборе брони укажите того же клиента и ту же единицу инвентаря.</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label required" for="clientId">Клиент</label>
+                            <select class="form-select" th:field="*{clientId}" th:errorclass="is-invalid" required>
+                                <option value="">Выберите клиента</option>
+                                <option th:each="client : ${clients}" th:value="${client.id}" th:text="${client.fullName + ' · ' + client.phone}"></option>
+                            </select>
+                            <div class="invalid-feedback" th:errors="*{clientId}"></div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label required" for="itemId">Доступный инвентарь</label>
+                            <select class="form-select" th:field="*{itemId}" th:errorclass="is-invalid" required>
+                                <option value="">Выберите единицу</option>
+                                <option th:each="item : ${availableItems}" th:value="${item.id}" th:text="${item.inventoryNumber + ' · ' + item.name + ' · ' + item.hourlyRate + ' ₽/час'}"></option>
+                            </select>
+                            <div class="invalid-feedback" th:errors="*{itemId}"></div>
+                        </div>
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label required" for="startAt">Начало аренды</label>
+                                <input class="form-control" type="datetime-local" th:field="*{startAt}" th:errorclass="is-invalid" required>
+                                <div class="invalid-feedback" th:errors="*{startAt}"></div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label required" for="dueAt">Плановый возврат</label>
+                                <input class="form-control" type="datetime-local" th:field="*{dueAt}" th:errorclass="is-invalid" required>
+                                <div class="invalid-feedback" th:errors="*{dueAt}"></div>
+                            </div>
+                        </div>
+                        <div class="text-danger small mt-2" th:errors="*{periodValid}"></div>
+
+                        <div class="alert alert-info small mt-4">
+                            Тариф и залог фиксируются в момент выдачи. Фактическая стоимость рассчитывается при возврате по числу начатых часов.
+                        </div>
+
+                        <div class="action-group">
+                            <button class="btn btn-accent" type="submit">Зарегистрировать выдачу</button>
+                            <a class="btn btn-outline-secondary" th:href="@{/rentals}">Отмена</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

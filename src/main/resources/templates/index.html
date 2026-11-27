@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Прокат спортивного инвентаря')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main id="main-content" tabindex="-1">
+    <section class="hero-fullbleed">
+        <img class="hero-fullbleed-img" th:src="@{/img/hero-modern.jpg}" src="/img/hero-modern.jpg"
+             alt="Современный пункт проката YouRent: горный велосипед, лыжи, сноуборд и шлем"
+             width="1536" height="1024" fetchpriority="high">
+        <div class="hero-fullbleed-scrim" aria-hidden="true"></div>
+
+        <div class="hero-fullbleed-inner">
+            <div th:replace="~{fragments/layout :: alerts}"></div>
+            <h1>Снаряжение для гор, дорог и воды</h1>
+            <p class="hero-sub">Выберите инвентарь в каталоге, укажите время старта и оплатите бронь онлайн. На стойке остаётся только забрать готовый комплект.</p>
+
+            <form class="hero-floating-search" th:action="@{/catalog}" method="get" aria-label="Быстрый подбор инвентаря">
+                <div class="row g-2 align-items-center">
+                    <div class="col-md-5">
+                        <label class="visually-hidden" for="hero-query">Поиск по названию или номеру</label>
+                        <input class="form-control" id="hero-query" name="query" placeholder="Поиск: лыжи, велосипед, SUP...">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="visually-hidden" for="hero-category">Категория</label>
+                        <select class="form-select" id="hero-category" name="categoryId">
+                            <option value="">Все категории</option>
+                            <option th:each="cat : ${categories}" th:value="${cat.id}" th:text="${cat.name}"></option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <button class="btn btn-primary w-100" type="submit">Найти снаряжение</button>
+                    </div>
+                </div>
+            </form>
+
+            <a class="hero-ghost-cta" th:href="@{/catalog}">Смотреть весь каталог</a>
+        </div>
+    </section>
+
+    <section class="hero-facts-strip">
+        <div class="container">
+            <div class="hero-facts-row">
+                <div class="fact-chip">
+                    <strong th:text="${availableItems + ' из ' + totalItems}">8 из 10</strong>
+                    <span>единиц доступно к выдаче сейчас</span>
+                </div>
+                <div class="fact-chip">
+                    <strong th:text="${categoryCount}">4</strong>
+                    <span>направления: зима, вело, вода, туризм</span>
+                </div>
+                <div class="fact-chip">
+                    <strong>100%</strong>
+                    <span>возврат предоплаты при отмене до начала</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-block" th:if="${!categories.isEmpty()}">
+        <div class="container">
+            <div class="section-head">
+                <div>
+                    <div class="eyebrow">Направления проката</div>
+                    <h2>Категории инвентаря</h2>
+                </div>
+                <a class="btn btn-outline-secondary btn-sm" th:href="@{/catalog}">Все категории</a>
+            </div>
+            <div class="category-strip">
+                <a class="category-tile" th:each="cat : ${categories}" th:href="@{/catalog(categoryId=${cat.id})}">
+                    <div>
+                        <h3 th:text="${cat.name}">Категория</h3>
+                        <p th:text="${cat.description}">Описание категории</p>
+                    </div>
+                    <span class="category-tile-link">Перейти к позициям</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-block pt-0" th:if="${!featuredItems.isEmpty()}">
+        <div class="container">
+            <div class="section-head">
+                <div>
+                    <div class="eyebrow">Актуальный парк</div>
+                    <h2>Популярный инвентарь и тарифы</h2>
+                </div>
+                <a class="btn btn-primary btn-sm" th:href="@{/catalog}">Все позиции (<span th:text="${totalItems}">10</span>)</a>
+            </div>
+            <div class="equipment-grid">
+                <article class="equipment-card" th:each="item : ${featuredItems}">
+                    <div class="equipment-card-top">
+                        <span class="inventory-number" th:text="${item.inventoryNumber}">SKI-001</span>
+                        <span class="badge-status"
+                              th:classappend="'status-' + ${#strings.toLowerCase(item.status.name())}"
+                              th:text="${item.status.displayName}">Доступен</span>
+                    </div>
+                    <div>
+                        <h3 class="equipment-card-title" th:text="${item.name}">Лыжи Fischer RC4</h3>
+                        <p class="equipment-card-meta" th:text="${item.category.name + ' · ' + item.conditionNote}">Зимний спорт · Исправно</p>
+                    </div>
+                    <div class="equipment-card-pricing">
+                        <div class="price-rate">
+                            <span th:text="${item.hourlyRate}">350.00</span> <small>₽ / час</small>
+                        </div>
+                        <div class="price-deposit" th:text="'Залог ' + ${item.deposit} + ' ₽'">Залог 5000 ₽</div>
+                    </div>
+                    <div class="equipment-card-actions">
+                        <a class="btn btn-accent btn-sm flex-fill"
+                           th:if="${client and (item.status.name() == 'AVAILABLE' or item.status.name() == 'RENTED')}"
+                           th:href="@{/bookings/new(itemId=${item.id})}">Забронировать</a>
+                        <a class="btn btn-outline-primary btn-sm flex-fill"
+                           th:if="${!authenticated}"
+                           th:href="@{/login}">Войти для брони</a>
+                        <a class="btn btn-light btn-sm" th:href="@{/catalog(categoryId=${item.category.id})}">В категорию</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-block pt-0">
+        <div class="container">
+            <div class="rules-band">
+                <div>
+                    <div class="eyebrow">Прозрачные условия</div>
+                    <h2>Как устроен прокат</h2>
+                    <p class="muted mb-0">Все расчёты фиксируются в системе в момент бронирования и выдачи. Вы заранее видите почасовую ставку и сумму залога.</p>
+                </div>
+                <ul class="rules-list">
+                    <li>
+                        <strong>Оплата и мгновенное подтверждение</strong>
+                        <span>После оплаты бронь сразу переходит в подтверждённый статус, а инвентарь резервируется на ваш период.</span>
+                    </li>
+                    <li>
+                        <strong>Честный расчёт при возврате</strong>
+                        <span>Неполный час округляется вверх до целого часа. Задержка сверх планового срока тарифицируется с пеней 50% от часовой ставки за час.</span>
+                    </li>
+                    <li>
+                        <strong>Отмена без скрытых удержаний</strong>
+                        <span>При отмене оплаченной брони до момента выдачи средства возвращаются через платёжный шлюз в полном объёме.</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

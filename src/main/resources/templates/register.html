@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Регистрация клиента')}"></head>
+<body class="auth-page-body">
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main id="main-content" tabindex="-1" class="container">
+    <div class="auth-split">
+        <div class="auth-form-pane">
+            <div class="eyebrow">Новый клиент</div>
+            <h1 class="mb-2">Создать аккаунт</h1>
+            <p class="muted small mb-4">После регистрации вы сможете бронировать инвентарь и оплачивать аренду онлайн.</p>
+
+            <div class="alert alert-danger" role="alert" th:if="${#fields.hasGlobalErrors()}" th:each="error : ${#fields.globalErrors()}" th:text="${error}"></div>
+
+            <form th:action="@{/register}" th:object="${registrationForm}" method="post">
+                <div class="mb-3">
+                    <label class="form-label required" for="fullName">Фамилия, имя и отчество</label>
+                    <input class="form-control" th:field="*{fullName}" th:errorclass="is-invalid" autocomplete="name" required>
+                    <div class="invalid-feedback" th:errors="*{fullName}"></div>
+                </div>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label required" for="username">Логин</label>
+                        <input class="form-control" th:field="*{username}" th:errorclass="is-invalid" autocomplete="username" required>
+                        <div class="invalid-feedback" th:errors="*{username}"></div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label required" for="phone">Телефон</label>
+                        <input class="form-control" th:field="*{phone}" th:errorclass="is-invalid" autocomplete="tel" required>
+                        <div class="invalid-feedback" th:errors="*{phone}"></div>
+                    </div>
+                </div>
+                <div class="my-3">
+                    <label class="form-label required" for="email">Электронная почта</label>
+                    <input class="form-control" type="email" th:field="*{email}" th:errorclass="is-invalid" autocomplete="email" required>
+                    <div class="invalid-feedback" th:errors="*{email}"></div>
+                </div>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label required" for="password">Пароль</label>
+                        <div id="reg-pwd-hint" class="form-text mt-0 mb-1">Не менее 10 символов</div>
+                        <input class="form-control" type="password" th:field="*{password}" th:errorclass="is-invalid" autocomplete="new-password" aria-describedby="reg-pwd-hint" minlength="10" required>
+                        <div class="invalid-feedback" th:errors="*{password}"></div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label required" for="passwordConfirmation">Повтор пароля</label>
+                        <div class="form-text mt-0 mb-1">Должен совпадать</div>
+                        <input class="form-control" type="password" th:field="*{passwordConfirmation}" th:errorclass="is-invalid" autocomplete="new-password" minlength="10" required>
+                        <div class="invalid-feedback" th:errors="*{passwordConfirmation}"></div>
+                    </div>
+                </div>
+                <div class="text-danger small mt-2" th:errors="*{passwordConfirmed}"></div>
+                <button class="btn btn-accent w-100 btn-lg mt-4" type="submit">Зарегистрироваться</button>
+            </form>
+
+            <p class="small muted mt-4 mb-0">
+                Уже есть аккаунт? <a th:href="@{/login}">Войти в систему</a>.
+            </p>
+        </div>
+
+        <div class="auth-media-pane">
+            <img th:src="@{/img/auth-hub.jpg}" src="/img/auth-hub.jpg"
+                 alt="Современный зал проката спортивного инвентаря YouRent"
+                 width="1024" height="1365">
+            <div class="auth-media-caption">
+                <strong>Быстрая выдача по брони</strong>
+                <p>Заполните профиль один раз, чтобы оформлять заявки в два клика и отслеживать историю аренд.</p>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

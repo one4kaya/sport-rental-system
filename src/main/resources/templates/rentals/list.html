@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Аренды')}"></head>
+<body th:classappend="${staff ? 'workspace-body' : ''}">
+
+<th:block th:if="${!staff}">
+    <header th:replace="~{fragments/layout :: header}"></header>
+</th:block>
+
+<div th:classappend="${staff ? 'workspace-shell' : ''}">
+    <th:block th:if="${staff}">
+        <aside th:replace="~{fragments/layout :: sidebar}"></aside>
+    </th:block>
+
+    <div th:classappend="${staff ? 'workspace-main' : ''}">
+        <th:block th:if="${staff}">
+            <div th:replace="~{fragments/layout :: workspaceTopbar}"></div>
+        </th:block>
+
+        <main id="main-content" tabindex="-1" th:class="${staff ? 'workspace-content' : 'container'}">
+            <div th:replace="~{fragments/layout :: alerts}"></div>
+
+            <div class="page-head">
+                <div>
+                    <div class="eyebrow">Операции</div>
+                    <h1 th:text="${clientView ? 'Мои аренды' : 'Выдача и возврат'}">Аренды</h1>
+                </div>
+                <a class="btn btn-accent" th:if="${staff}" th:href="@{/rentals/new}">Оформить выдачу</a>
+            </div>
+
+            <form class="filter-panel" th:if="${staff}" th:action="@{/rentals}" method="get" aria-label="Фильтр аренд">
+                <div class="row g-2 align-items-end">
+                    <div class="col-lg-4">
+                        <label class="form-label" for="query">Клиент, инвентарь или номер</label>
+                        <input class="form-control" id="query" name="query" th:value="${query}">
+                    </div>
+                    <div class="col-lg-2">
+                        <label class="form-label" for="status">Статус</label>
+                        <select class="form-select" id="status" name="status">
+                            <option value="">Все</option>
+                            <option th:each="status : ${statuses}" th:value="${status}" th:text="${status.displayName}" th:selected="${status == selectedStatus}"></option>
+                        </select>
+                    </div>
+                    <div class="col-lg-2">
+                        <label class="form-label" for="sort">Сортировка</label>
+                        <select class="form-select" id="sort" name="sort">
+                            <option value="startAt" th:selected="${sort == 'startAt'}">Начало</option>
+                            <option value="dueAt" th:selected="${sort == 'dueAt'}">Срок</option>
+                            <option value="returnedAt" th:selected="${sort == 'returnedAt'}">Возврат</option>
+                            <option value="rentalAmount" th:selected="${sort == 'rentalAmount'}">Сумма</option>
+                            <option value="status" th:selected="${sort == 'status'}">Статус</option>
+                        </select>
+                    </div>
+                    <div class="col-lg-2">
+                        <label class="form-label" for="direction">Порядок</label>
+                        <select class="form-select" id="direction" name="direction">
+                            <option value="desc" th:selected="${direction == 'desc'}">По убыванию</option>
+                            <option value="asc" th:selected="${direction == 'asc'}">По возрастанию</option>
+                        </select>
+                    </div>
+                    <div class="col-lg-2">
+                        <button class="btn btn-primary w-100" type="submit">Применить</button>
+                    </div>
+                </div>
+            </form>
+
+            <div class="card table-panel">
+                <div class="table-wrapper" tabindex="0" role="region" aria-label="Таблица аренд">
+                    <table class="table table-hover">
+                        <thead>
+                        <tr>
+                            <th scope="col">№</th>
+                            <th scope="col" th:if="${staff}">Клиент</th>
+                            <th scope="col">Инвентарь</th>
+                            <th scope="col">Начало</th>
+                            <th scope="col">Срок</th>
+                            <th scope="col">Статус</th>
+                            <th scope="col">Аренда, ₽</th>
+                            <th scope="col">Пеня, ₽</th>
+                            <th scope="col" th:if="${staff}">Действие</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="rental : ${rentals}">
+                            <td th:text="${rental.id}"></td>
+                            <td th:if="${staff}" th:text="${rental.client.fullName}"></td>
+                            <td>
+                                <strong th:text="${rental.item.name}"></strong>
+                                <div class="small muted" th:text="${rental.item.inventoryNumber}"></div>
+                            </td>
+                            <td th:text="${#temporals.format(rental.startAt, 'dd.MM.yyyy HH:mm')}"></td>
+                            <td th:text="${#temporals.format(rental.dueAt, 'dd.MM.yyyy HH:mm')}"></td>
+                            <td>
+                                <span class="badge-status" th:classappend="'status-' + ${#strings.toLowerCase(rental.status.name())}" th:text="${rental.status.displayName}"></span>
+                                <div class="small muted" th:if="${rental.returnedAt != null}" th:text="${#temporals.format(rental.returnedAt, 'dd.MM.yyyy HH:mm')}"></div>
+                            </td>
+                            <td th:text="${rental.rentalAmount}"></td>
+                            <td th:text="${rental.penaltyAmount}"></td>
+                            <td th:if="${staff}">
+                                <a class="btn btn-sm btn-primary" th:if="${rental.status.name() == 'OPEN'}" th:href="@{/rentals/{id}/return(id=${rental.id})}">Принять возврат</a>
+                                <span class="small muted" th:unless="${rental.status.name() == 'OPEN'}">Завершено</span>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="empty-state" th:if="${rentals.isEmpty()}">Аренды не найдены</div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<footer th:if="${!staff}" th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

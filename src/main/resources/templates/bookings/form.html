@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Новая заявка на прокат')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main id="main-content" tabindex="-1" class="container">
+    <div class="page-head">
+        <div>
+            <div class="eyebrow">Бронирование</div>
+            <h1>Заявка на прокат</h1>
+        </div>
+    </div>
+
+    <div class="card form-card">
+        <div class="card-body p-4">
+            <div class="alert alert-danger" role="alert" th:each="error : ${#fields.globalErrors()}" th:text="${error}"></div>
+
+            <form th:action="@{/bookings}" th:object="${bookingForm}" method="post" id="bookingForm">
+                <div class="mb-3">
+                    <label class="form-label required" for="itemSelect">Инвентарь</label>
+                    <select class="form-select" th:field="*{itemId}" th:errorclass="is-invalid" id="itemSelect" required>
+                        <option value="" data-rate="0">Выберите единицу</option>
+                        <option th:each="item : ${availableItems}"
+                                th:value="${item.id}"
+                                th:attr="data-rate=${item.hourlyRate}"
+                                th:text="${item.inventoryNumber + ' · ' + item.name + ' · ' + item.hourlyRate + ' ₽/час'}"></option>
+                    </select>
+                    <div class="invalid-feedback" th:errors="*{itemId}"></div>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-md-8">
+                        <label class="form-label required" for="desiredStartAt">Желаемое начало</label>
+                        <input class="form-control" type="datetime-local" th:field="*{desiredStartAt}" th:errorclass="is-invalid" required>
+                        <div class="invalid-feedback" th:errors="*{desiredStartAt}"></div>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label required" for="durationInput">Длительность, ч.</label>
+                        <input class="form-control" type="number" min="1" max="720" th:field="*{durationHours}" th:errorclass="is-invalid" id="durationInput" required>
+                        <div class="invalid-feedback" th:errors="*{durationHours}"></div>
+                    </div>
+                </div>
+
+                <div class="my-3">
+                    <label class="form-label" for="comment">Комментарий сотруднику</label>
+                    <textarea class="form-control" rows="3" th:field="*{comment}" th:errorclass="is-invalid" placeholder="Например: нужен шлем размера M"></textarea>
+                    <div class="invalid-feedback" th:errors="*{comment}"></div>
+                </div>
+
+                <div class="alert alert-info small">
+                    Итоговая сумма рассчитывается как почасовая ставка, умноженная на часы проката. Оплата проходит сразу после отправки заявки: успешный платёж автоматически подтверждает бронь и закрепляет инвентарь за вами. При отмене до начала аренды деньги возвращаются.
+                </div>
+
+                <div class="price-line mb-3">К оплате: <strong id="priceTotal">0 ₽</strong></div>
+                <div class="action-group">
+                    <button class="btn btn-accent" type="submit">Перейти к оплате</button>
+                    <a class="btn btn-outline-secondary" th:href="@{/bookings}">Отмена</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

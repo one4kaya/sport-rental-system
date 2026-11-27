@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Подтверждение платежа')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main id="main-content" tabindex="-1" class="container">
+    <div class="page-head">
+        <div>
+            <div class="eyebrow">Оплата</div>
+            <h1>Подтверждение платежа</h1>
+        </div>
+    </div>
+
+    <div class="card form-card auth-wrap">
+        <div class="card-body p-4">
+            <p class="mb-1"><strong>Бронь №<span th:text="${payment.booking.id}"></span></strong> · <span th:text="${payment.booking.item.name}"></span></p>
+            <p class="muted small mb-3">
+                Период: <span th:text="${#temporals.format(payment.booking.desiredStartAt, 'dd.MM.yyyy HH:mm')}"></span>,
+                <span th:text="${payment.booking.durationHours}"></span> ч.
+            </p>
+            <p class="price-line mb-3">Сумма к оплате: <strong th:text="${payment.amount + ' ₽'}"></strong></p>
+            <div class="alert alert-info small">
+                Демонстрационный режим оплаты: вместо внешней страницы ЮKassa платёж подтверждается локально одной кнопкой. В промышленном режиме здесь открывается платёжная форма провайдера.
+            </div>
+            <div class="action-group">
+                <form th:action="@{/payments/demo-pay}" method="post">
+                    <input type="hidden" name="bookingId" th:value="${payment.booking.id}">
+                    <button class="btn btn-accent" type="submit">Оплатить сейчас</button>
+                </form>
+                <a class="btn btn-outline-secondary" th:href="@{/bookings}">Отмена</a>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

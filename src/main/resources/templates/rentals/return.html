@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Приёмка возврата')}"></head>
+<body class="workspace-body">
+<a href="#main-content" class="skip-link visually-hidden">Перейти к основному содержимому</a>
+
+<div class="workspace-shell">
+    <aside th:replace="~{fragments/layout :: sidebar}"></aside>
+
+    <div class="workspace-main">
+        <div th:replace="~{fragments/layout :: workspaceTopbar}"></div>
+
+        <main id="main-content" tabindex="-1" class="workspace-content">
+            <div class="page-head">
+                <div>
+                    <div class="eyebrow">Аренда <span th:text="'№' + ${rental.id}"></span></div>
+                    <h1>Приёмка возврата</h1>
+                </div>
+            </div>
+
+            <div class="card form-card ms-0">
+                <div class="card-body p-4">
+                    <dl class="row small">
+                        <dt class="col-sm-4">Клиент</dt>
+                        <dd class="col-sm-8" th:text="${rental.client.fullName}"></dd>
+                        <dt class="col-sm-4">Инвентарь</dt>
+                        <dd class="col-sm-8" th:text="${rental.item.inventoryNumber + ' · ' + rental.item.name}"></dd>
+                        <dt class="col-sm-4">Начало</dt>
+                        <dd class="col-sm-8" th:text="${#temporals.format(rental.startAt, 'dd.MM.yyyy HH:mm')}"></dd>
+                        <dt class="col-sm-4">Плановый срок</dt>
+                        <dd class="col-sm-8" th:text="${#temporals.format(rental.dueAt, 'dd.MM.yyyy HH:mm')}"></dd>
+                        <dt class="col-sm-4">Тариф</dt>
+                        <dd class="col-sm-8" th:text="${rental.hourlyRateSnapshot + ' ₽/час'}"></dd>
+                    </dl>
+                    <hr>
+                    <div class="alert alert-danger" role="alert" th:each="error : ${#fields.globalErrors()}" th:text="${error}"></div>
+
+                    <form th:action="@{/rentals/{id}/return(id=${rental.id})}" th:object="${returnForm}" method="post">
+                        <div class="mb-3">
+                            <label class="form-label required" for="returnedAt">Фактическое время возврата</label>
+                            <input class="form-control" type="datetime-local" th:field="*{returnedAt}" th:errorclass="is-invalid" required>
+                            <div class="invalid-feedback" th:errors="*{returnedAt}"></div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label required" for="equipmentStatus">Решение по инвентарю</label>
+                            <select class="form-select" th:field="*{equipmentStatus}" th:errorclass="is-invalid" required>
+                                <option th:each="status : ${equipmentStatuses}" th:value="${status}" th:text="${status.displayName}"></option>
+                            </select>
+                            <div class="invalid-feedback" th:errors="*{equipmentStatus}"></div>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label required" for="conditionNote">Состояние после осмотра</label>
+                            <textarea class="form-control" rows="3" th:field="*{conditionNote}" th:errorclass="is-invalid" placeholder="Осмотрено, повреждений не обнаружено" required></textarea>
+                            <div class="invalid-feedback" th:errors="*{conditionNote}"></div>
+                        </div>
+                        <div class="alert alert-info small">За каждый начатый час просрочки начисляется пеня в размере 50% часового тарифа.</div>
+                        <div class="action-group">
+                            <button class="btn btn-accent" type="submit">Рассчитать и завершить</button>
+                            <a class="btn btn-outline-secondary" th:href="@{/rentals}">Отмена</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>
