@@ -45,10 +45,10 @@ jobs:
           container-name: sport-rental-system
           revision-image-url: cr.yandex/crpg4eb8kkf6bl10adgu/sport-rental-system:${{ github.sha }}
           revision-service-account-id: ${{ secrets.YC_SA_ID }}
-          revision-memory: 1024Mb
+          revision-memory: 2048Mb
           revision-cores: 1
           revision-core-fraction: 100
           revision-execution-timeout: 30s
-          revision-concurrency: 4
+          revision-concurrency: 16
           revision-environment: |
             SPRING_PROFILES_ACTIVE=demo

@@ -1,6 +1,8 @@
 spring:
   application:
     name: sport-rental
+  main:
+    lazy-initialization: true
   datasource:
     url: ${DB_URL:jdbc:postgresql://localhost:5432/sport_rental}
     username: ${DB_USERNAME:sport_app}
@@ -16,12 +18,22 @@ spring:
   flyway:
     enabled: true
   thymeleaf:
-    cache: false
+    cache: true
+  web:
+    resources:
+      cache:
+        cachecontrol:
+          max-age: 3600
+        use-last-modified: true
   servlet:
     multipart:
       max-file-size: 1MB
 server:
   port: ${PORT:${SERVER_PORT:8080}}
+  compression:
+    enabled: true
+    min-response-size: 1024
+    mime-types: text/html,text/xml,text/plain,text/css,text/javascript,application/javascript,application/json
   error:
     include-message: never
     include-stacktrace: never
