@@ -558,10 +558,10 @@ function renderAbout(user) {
     <main id="main-content" style="padding:110px clamp(20px,7.5vw,130px) 72px">
         <div class="ws-panel" style="max-width:780px;margin:0 auto;padding:32px">
             <h1 style="margin:0 0 8px;font-family:'Tenor Sans',sans-serif;font-weight:400">О проекте YouRent</h1>
-            <p style="color:var(--ink-muted);margin:0 0 20px">Информационно-справочная система пункта проката спортивного инвентаря.</p>
-            <p><strong>Разработка:</strong> Николаев Тимофей (<a href="https://github.com/one4kaya/sport-rental-system" target="_blank" rel="noopener noreferrer">one4kaya</a>).</p>
+            <p style="color:var(--ink-muted);margin:0 0 20px">YouRent — система автоматизации пункта проката спортивного инвентаря.</p>
+            <p><strong>Назначение:</strong> онлайн-бронирование снаряжения, учёт выдач под залог, расчёт стоимости и пени на основе снимка тарифа, приём оплат и возвратов.</p>
             <p><strong>Стек:</strong> Java 21, Spring Boot 4.1, Spring Data JPA, Spring Security, Flyway, PostgreSQL 18, H2, JUnit 5 и автономный фронтенд на HTML5, CSS3 и ES6+.</p>
-            <p style="margin-bottom:0"><strong>Контакт:</strong> <a href="mailto:timonniko@yandex.ru">timonniko@yandex.ru</a> · <a href="https://github.com/one4kaya/sport-rental-system" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+            <p style="margin-bottom:0"><strong>Репозиторий:</strong> <a href="https://github.com/one4kaya/sport-rental-system" target="_blank" rel="noopener noreferrer">github.com/one4kaya/sport-rental-system</a></p>
         </div>
     </main>
     ${renderFooter(user)}`;

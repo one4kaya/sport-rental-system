@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: head('О проекте и авторе')}"></head>
+<head th:replace="~{fragments/layout :: head('О проекте')}"></head>
 <body>
 <header th:replace="~{fragments/layout :: header}"></header>
 
@@ -14,18 +14,11 @@
 
     <div class="card form-card">
         <div class="card-body p-4">
-            <h2 class="h4">Николаев Тимофей Сергеевич</h2>
-            <p class="muted">
-                Студент группы ТРПО24-2<br>
-                Факультет информационных технологий и анализа больших данных<br>
-                Финансовый университет при Правительстве Российской Федерации
-            </p>
+            <h2 class="h4">YouRent — система автоматизации пункта проката спортивного инвентаря</h2>
+            <p class="muted">Веб-платформа для учёта парка снаряжения, онлайн-бронирования, приёма платежей и контроля выдачи/возврата.</p>
             <hr>
-            <p>Веб-приложение разработано в рамках дисциплины «Современные технологии программирования» по теме «Информационно-справочная система пункта проката спортивного инвентаря».</p>
-            <p><strong>Период разработки:</strong> 26.11.2026–27.11.2026.</p>
-            <p><strong>Стек и архитектура:</strong> Java 21, Spring Boot 4.1 (Spring MVC, Spring Data JPA, Spring Security), Thymeleaf, PostgreSQL 18, миграции Flyway, интеграция приёма платежей через API ЮKassa с идемпотентной обработкой уведомлений, визуализация аналитики на Chart.js и модульное тестирование на JUnit 5.</p>
-            <p class="mb-1"><strong>Контакт:</strong> <a href="mailto:timonniko@yandex.ru">timonniko@yandex.ru</a></p>
-            <p class="mb-0"><strong>Исходный код:</strong> <a href="https://github.com/one4kaya/java" rel="noopener noreferrer">github.com/one4kaya/java</a></p>
+            <p><strong>Стек и архитектура:</strong> Java 21, Spring Boot 4.1 (Spring MVC, Spring Data JPA, Spring Security), Thymeleaf, PostgreSQL 18, H2, миграции Flyway, интеграция приёма платежей через API ЮKassa с идемпотентной обработкой, визуализация аналитики на Chart.js и интеграционное тестирование на JUnit 5.</p>
+            <p class="mb-0"><strong>Репозиторий проекта:</strong> <a href="https://github.com/one4kaya/sport-rental-system" target="_blank" rel="noopener noreferrer">github.com/one4kaya/sport-rental-system</a></p>
         </div>
     </div>
 </main>

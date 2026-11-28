@@ -1,44 +1,52 @@
-# YouRent — информационно-справочная система пункта проката спортивного инвентаря
+# YouRent — система автоматизации пункта проката спортивного инвентаря
 
-Веб-приложение для учёта и онлайн-бронирования спортивного инвентаря с четырьмя ролями доступа: **гость**, **клиент**, **сотрудник** и **администратор**.
+Веб-платформа для учёта парка снаряжения, онлайн-бронирования, приёма платежей и контроля выдачи и возврата инвентаря с разграничением прав доступа (`Гость`, `Клиент`, `Сотрудник`, `Администратор`).
+
+## Архитектура и ключевые решения
+
+- **Конкурентная выдача инвентаря**: пессимистическая блокировка строк БД (`PESSIMISTIC_WRITE`) в момент выдачи исключает двойную выдачу одной единицы при параллельных запросах.
+- **Фиксация условий аренды**: при оформлении выдачи в карточке сохраняется снимок часового тарифа и залога (`hourlyRateSnapshot`, `depositSnapshot`); стоимость аренды и пеня при просрочке (50% часовой ставки за каждый начатый час) рассчитываются на `BigDecimal`.
+- **Платёжный контур (ЮKassa)**: интеграция с API ЮKassa с ключами идемпотентности и автоматическим возвратом средств при отмене оплаченной брони до выдачи, а также встроенный демонстрационный шлюз для автономного запуска.
+- **Безопасность**: хэширование паролей `BCrypt` (strength 12), CSRF-защита, строгий `Content-Security-Policy` (`script-src 'self'`, `style-src 'self'`), параметризованные запросы JPA и экранирование вывода в Thymeleaf.
 
 ## Стек технологий
 
-- **Язык и платформа**: Java 21, Spring Boot 4.1 (Spring MVC, Spring Data JPA, Hibernate, Spring Security, Bean Validation)
-- **Фронтенд и витрина**: автономная SPA-витрина [`frontend/`](frontend/index.html) (HTML5, CSS3, ES6+, локальные шрифты `Manrope` и `Tenor Sans`, SVG-аналитика) + серверные шаблоны Thymeleaf и Bootstrap 5
-- **Базы данных и миграции**: PostgreSQL 18 (основная), H2 (тестовый и демонстрационный профиль), Flyway
+- **Backend**: Java 21, Spring Boot 4.1 (Spring MVC, Spring Data JPA, Hibernate, Spring Security, Bean Validation)
+- **Базы данных и миграции**: PostgreSQL 18 (production), H2 в памяти в режиме совместимости с PostgreSQL (demo/test), Flyway
+- **Frontend**: автономная SPA-витрина [`frontend/`](frontend/index.html) (HTML5, CSS3, ES6+, SVG-аналитика, локальные шрифты `Manrope` и `Tenor Sans`) + серверные шаблоны Thymeleaf и Bootstrap 5
 - **Сборка и тестирование**: Maven, JUnit 5, Spring Boot Test, MockMvc
 
-## Ключевые архитектурные решения
+## Быстрый запуск
 
-- **Конкурентная выдача инвентаря**: пессимистическая блокировка строк БД (`PESSIMISTIC_WRITE`) в момент выдачи предотвращает двойную выдачу одной единицы.
-- **Фиксация условий**: при выдаче сохраняется снимок почасового тарифа и залога (`hourlyRateSnapshot`, `depositSnapshot`), а все расчёты стоимости и пени (50% часовой ставки за каждый начатый час просрочки) выполняются на `BigDecimal`.
-- **Платёжный контур**: интеграция с API ЮKassa (с ключами идемпотентности и поддержкой возвратов при отмене брони до выдачи) и встроенный демонстрационный шлюз для автономной работы.
-- **Безопасность**: хэширование паролей `BCrypt` (strength 12), защита от CSRF, строгая политика `Content-Security-Policy` (`script-src 'self'`, `style-src 'self'`), параметризованные запросы JPA и экранирование вывода в Thymeleaf.
+### 1. Запуск в Docker (демо-режим без внешней БД)
 
-## Запуск
-
-### 1. Быстрый просмотр фронтенд-витрины (без установки Java/БД)
-
-Автономная версия сайта с витриной, каталогом, карточками, окном оплаты ЮKassa, личным кабинетом клиента и аналитической панелью сотрудника находится в папке `frontend/`.
-
-Откройте `frontend/index.html` в браузере или поднимите локальный статический сервер:
+Образ собирается многоэтапно и по умолчанию стартует с профилем `demo` на базе H2 в памяти с предзаполненными данными:
 
 ```bash
-python -m http.server 8080 --directory frontend
+docker build -t yourent .
+docker run -p 8080:8080 yourent
 ```
 
-### 2. Демо-режим Spring Boot (H2)
-
-Запускает приложение на встроенной базе H2 и демонстрационном платёжном шлюзе:
+Для подключения к внешнему PostgreSQL передайте профиль `default` и переменные окружения:
 
 ```bash
-mvn spring-boot:test-run -Dspring-boot.run.profiles=demo
+docker run -p 8080:8080 \
+  -e SPRING_PROFILES_ACTIVE=default \
+  -e DB_URL=jdbc:postgresql://host.docker.internal:5432/sport_rental \
+  -e DB_USERNAME=sport_app \
+  -e DB_PASSWORD=sport_app \
+  yourent
 ```
 
-Приложение будет доступно по адресу `http://localhost:8080`.
+### 2. Локальный запуск (демо-профиль H2)
 
-Тестовые учётные записи (`DemoDataInitializer`):
+```bash
+mvn spring-boot:run -Dspring-boot.run.profiles=demo
+```
+
+Приложение откроется на `http://localhost:8080`.
+
+Учётные записи демо-пользователей (`DemoDataInitializer`):
 
 | Роль | Логин | Пароль |
 |---|---|---|
@@ -46,7 +54,7 @@ mvn spring-boot:test-run -Dspring-boot.run.profiles=demo
 | Сотрудник | `employee` | `Employee123!` |
 | Клиент | `client` | `Client123!` |
 
-### 2. Рабочий режим с PostgreSQL 18
+### 3. Локальный запуск с PostgreSQL 18
 
 1. Создайте базу данных и пользователя:
 
@@ -61,12 +69,18 @@ CREATE DATABASE sport_rental OWNER sport_app;
 mvn spring-boot:run
 ```
 
-Поддерживаемые переменные окружения: `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, `SERVER_PORT`, а также параметры магазина ЮKassa.
+Поддерживаемые переменные окружения: `PORT` / `SERVER_PORT`, `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, `APP_BASE_URL`, `NO_SHOW_GRACE`, `PAY_MODE`, `YOOKASSA_SHOP_ID`, `YOOKASSA_SECRET_KEY`, `YOOKASSA_API_BASE`.
 
-### 3. Запуск автотестов
+### 4. Автономная фронтенд-витрина (без Java и БД)
+
+```bash
+python -m http.server 8080 --directory frontend
+```
+
+## Тестирование
 
 ```bash
 mvn clean verify
 ```
 
-Команда выполняет полную сборку и запускает 23 автоматических теста (`PricingServiceTest`, `RentalServiceIntegrationTest`, `BookingPaymentIntegrationTest`, `SecurityIntegrationTest`).
+Команда выполняет полную сборку и запускает 23 интеграционных и модульных теста (`PricingServiceTest`, `RentalServiceIntegrationTest`, `BookingPaymentIntegrationTest`, `SecurityIntegrationTest`).

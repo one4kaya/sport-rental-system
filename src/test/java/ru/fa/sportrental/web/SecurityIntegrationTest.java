@@ -40,7 +40,7 @@ class SecurityIntegrationTest {
         mockMvc.perform(get("/catalog")).andExpect(status().isOk());
         mockMvc.perform(get("/about"))
                 .andExpect(status().isOk())
-                .andExpect(content().string(org.hamcrest.Matchers.containsString("timonniko@yandex.ru")));
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("YouRent")));
     }
 
     @Test
