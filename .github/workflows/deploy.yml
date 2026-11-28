@@ -29,6 +29,8 @@ jobs:
           context: .
           file: ./Dockerfile
           push: true
+          provenance: false
+          sbom: false
           tags: |
             cr.yandex/crpg4eb8kkf6bl10adgu/sport-rental-system:${{ github.sha }}
             cr.yandex/crpg4eb8kkf6bl10adgu/sport-rental-system:latest
