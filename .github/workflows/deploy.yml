@@ -43,12 +43,12 @@ jobs:
           yc-sa-json-credentials: ${{ secrets.YC_SA_JSON_CREDENTIALS }}
           folder-id: ${{ secrets.YC_FOLDER_ID }}
           container-name: sport-rental-system
-          image: cr.yandex/crpg4eb8kkf6bl10adgu/sport-rental-system:${{ github.sha }}
-          service-account-id: ${{ secrets.YC_SA_ID }}
-          memory: 1024Mb
-          cores: 1
-          core-fraction: 100
-          execution-timeout: 30s
-          concurrency: 4
-          environment: |
+          revision-image-url: cr.yandex/crpg4eb8kkf6bl10adgu/sport-rental-system:${{ github.sha }}
+          revision-service-account-id: ${{ secrets.YC_SA_ID }}
+          revision-memory: 1024Mb
+          revision-cores: 1
+          revision-core-fraction: 100
+          revision-execution-timeout: 30s
+          revision-concurrency: 4
+          revision-environment: |
             SPRING_PROFILES_ACTIVE=demo
