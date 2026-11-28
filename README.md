@@ -5,7 +5,7 @@
 ## Стек технологий
 
 - **Язык и платформа**: Java 21, Spring Boot 4.1 (Spring MVC, Spring Data JPA, Hibernate, Spring Security, Bean Validation)
-- **Представление**: Thymeleaf, Bootstrap 5, Chart.js, локальные шрифты `Manrope` и `Onest`
+- **Фронтенд и витрина**: автономная SPA-витрина [`frontend/`](frontend/index.html) (HTML5, CSS3, ES6+, локальные шрифты `Manrope` и `Tenor Sans`, SVG-аналитика) + серверные шаблоны Thymeleaf и Bootstrap 5
 - **Базы данных и миграции**: PostgreSQL 18 (основная), H2 (тестовый и демонстрационный профиль), Flyway
 - **Сборка и тестирование**: Maven, JUnit 5, Spring Boot Test, MockMvc
 
@@ -18,7 +18,17 @@
 
 ## Запуск
 
-### 1. Демо-режим без настройки PostgreSQL
+### 1. Быстрый просмотр фронтенд-витрины (без установки Java/БД)
+
+Автономная версия сайта с витриной, каталогом, карточками, окном оплаты ЮKassa, личным кабинетом клиента и аналитической панелью сотрудника находится в папке `frontend/`.
+
+Откройте `frontend/index.html` в браузере или поднимите локальный статический сервер:
+
+```bash
+python -m http.server 8080 --directory frontend
+```
+
+### 2. Демо-режим Spring Boot (H2)
 
 Запускает приложение на встроенной базе H2 и демонстрационном платёжном шлюзе:
 
