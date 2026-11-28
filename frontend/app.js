@@ -1411,12 +1411,16 @@ function bindPageEvents(path, user) {
     const mobileOpen = document.getElementById("kr-mobile-open");
     if (mobileOpen) mobileOpen.addEventListener("click", () => {
         openModalDialog("Навигация YouRent", `
-            <div style="display:grid;gap:8px">
-                <a class="btn btn-outline" href="#/" onclick="this.closest('dialog').close()">Главная</a>
-                <a class="btn btn-outline" href="#/about" onclick="this.closest('dialog').close()">О проекте</a>
-                ${user ? `<a class="btn btn-primary" href="#/dashboard" onclick="this.closest('dialog').close()">Личный кабинет</a><button type="button" class="btn btn-danger-outline" data-action="logout" onclick="this.closest('dialog').close()">Выйти</button>`
-                    : `<a class="btn btn-primary" href="#/login" onclick="this.closest('dialog').close()">Войти</a>`}
-            </div>`);
+            <div style="display:grid;gap:8px" id="dlg-mob-nav">
+                <a class="btn btn-outline" href="#/">Главная</a>
+                <a class="btn btn-outline" href="#/about">О проекте</a>
+                ${user ? `<a class="btn btn-primary" href="#/dashboard">Личный кабинет</a><button type="button" class="btn btn-danger-outline" data-action="logout">Выйти</button>`
+                    : `<a class="btn btn-primary" href="#/login">Войти</a>`}
+            </div>`, (dlg) => {
+            dlg.querySelectorAll("#dlg-mob-nav a, #dlg-mob-nav button").forEach(el => {
+                el.addEventListener("click", () => dlg.close());
+            });
+        });
     });
 
     // Detail page booking calculator & submit

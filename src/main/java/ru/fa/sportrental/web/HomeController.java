@@ -32,21 +32,8 @@ public class HomeController {
     }
 
     @GetMapping("/")
-    public String index(@RequestParam(required = false) String logout, Model model) {
-        if (logout != null) {
-            model.addAttribute("successMessage", "Вы вышли из системы.");
-        }
-        List<EquipmentItem> allItems = catalogService.search("", null, "hourlyRate", "asc");
-        var categories = catalogService.getCategories();
-        long availableCount = allItems.stream()
-                .filter(item -> item.getStatus() == EquipmentStatus.AVAILABLE)
-                .count();
-        model.addAttribute("categories", categories);
-        model.addAttribute("featuredItems", allItems.stream().limit(6).toList());
-        model.addAttribute("totalItems", allItems.size());
-        model.addAttribute("availableItems", availableCount);
-        model.addAttribute("categoryCount", categories.size());
-        return "index";
+    public String index() {
+        return "forward:/index.html";
     }
 
     @GetMapping("/about")

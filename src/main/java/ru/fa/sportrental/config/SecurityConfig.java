@@ -18,7 +18,8 @@ public class SecurityConfig {
     SecurityFilterChain securityFilterChain(HttpSecurity http) {
         http
                 .authorizeHttpRequests(authorize -> authorize
-                        .requestMatchers("/", "/catalog", "/login", "/register", "/about",
+                        .requestMatchers("/", "/index.html", "/styles.css", "/app.js", "/assets/**",
+                                "/catalog", "/login", "/register", "/about",
                                 "/css/**", "/js/**", "/images/**", "/img/**", "/fonts/**", "/error").permitAll()
                         .requestMatchers("/api/payments/**").permitAll()
                         .requestMatchers("/admin/**").hasRole("ADMIN")
@@ -38,7 +39,7 @@ public class SecurityConfig {
                         .permitAll())
                 .headers(headers -> headers
                         .contentSecurityPolicy(csp -> csp.policyDirectives(
-                                "default-src 'self'; script-src 'self'; style-src 'self'; "
+                                "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
                                         + "img-src 'self' data:; font-src 'self'; object-src 'none'; "
                                         + "base-uri 'self'; frame-ancestors 'none'")));
         return http.build();

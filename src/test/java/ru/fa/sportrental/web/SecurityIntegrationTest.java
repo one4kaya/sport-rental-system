@@ -37,6 +37,11 @@ class SecurityIntegrationTest {
 
     @Test
     void catalogAndAuthorPageArePublic() throws Exception {
+        mockMvc.perform(get("/"))
+                .andExpect(status().isOk())
+                .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.forwardedUrl("/index.html"));
+        mockMvc.perform(get("/styles.css")).andExpect(status().isOk());
+        mockMvc.perform(get("/app.js")).andExpect(status().isOk());
         mockMvc.perform(get("/catalog")).andExpect(status().isOk());
         mockMvc.perform(get("/about"))
                 .andExpect(status().isOk())
