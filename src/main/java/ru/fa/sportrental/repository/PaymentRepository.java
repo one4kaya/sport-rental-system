@@ -12,6 +12,9 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 
+/**
+ * Запросы к платежам по идентификатору провайдера и по заявке.
+ */
 public interface PaymentRepository extends JpaRepository<Payment, Long> {
 
     @EntityGraph(attributePaths = {"booking", "booking.client", "booking.item"})

@@ -14,6 +14,9 @@ import jakarta.persistence.Table;
 
 import java.time.LocalDateTime;
 
+/**
+ * Бронь клиента с привязанным платежом и фиксацией момента использования при выдаче.
+ */
 @Entity
 @Table(name = "bookings")
 public class Booking {
@@ -81,6 +84,9 @@ public class Booking {
         this.status = newStatus;
     }
 
+    /**
+     * Фиксирует момент использования оплаченной заявки при выдаче.
+     */
     public void markIssued(LocalDateTime issuedAt) {
         if (status != BookingStatus.APPROVED || this.issuedAt != null) {
             throw new IllegalStateException("Выдача возможна только по оплаченной брони");

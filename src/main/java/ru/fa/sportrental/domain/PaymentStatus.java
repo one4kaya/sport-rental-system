@@ -1,5 +1,8 @@
 package ru.fa.sportrental.domain;
 
+/**
+ * Состояния платежа: ожидание, успех, отмена, возврат.
+ */
 public enum PaymentStatus {
     PENDING("Ожидает оплаты"),
     SUCCEEDED("Оплачен"),

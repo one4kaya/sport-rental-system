@@ -6,6 +6,9 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
+/**
+ * Поля формы регистрации клиента.
+ */
 public class RegistrationForm {
 
     @NotBlank(message = "Укажите ФИО")

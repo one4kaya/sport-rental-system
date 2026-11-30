@@ -16,6 +16,9 @@ import ru.fa.sportrental.service.CatalogService;
 import ru.fa.sportrental.service.DomainException;
 import ru.fa.sportrental.web.form.EquipmentForm;
 
+/**
+ * Ведение инвентаря администратором.
+ */
 @Controller
 @RequestMapping("/equipment")
 public class EquipmentController {

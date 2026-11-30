@@ -11,6 +11,9 @@ import ru.fa.sportrental.service.DomainException;
 import ru.fa.sportrental.service.RegistrationService;
 import ru.fa.sportrental.web.form.RegistrationForm;
 
+/**
+ * Страницы входа и регистрации.
+ */
 @Controller
 public class AuthController {
 

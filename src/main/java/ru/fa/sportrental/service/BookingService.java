@@ -47,12 +47,18 @@ public class BookingService {
     }
 
     @Transactional(readOnly = true)
+    /**
+     * Подтверждённые брони, готовые к выдаче.
+     */
     public List<Booking> approvedForIssue() {
         return bookingRepository.findByStatusAndIssuedAtIsNull(BookingStatus.APPROVED,
                 Sort.by("desiredStartAt"));
     }
 
     @Transactional(readOnly = true)
+    /**
+     * Брони клиента со статусом платежа по имени учётной записи.
+     */
     public List<Booking> forClient(String username) {
         Client client = getClient(username);
         return bookingRepository.findByClientId(client.getId(),
@@ -60,6 +66,13 @@ public class BookingService {
     }
 
     @Transactional
+    /**
+     * Создаёт бронь и связанный платёж в одной транзакции: проверяет период и свободность единицы, сумму определяет по тарифу.
+     * @param username логин клиента
+     * @param form параметры брони
+     * @return созданный ожидающий платёж
+     * @throws DomainException при прошедшем начале, недоступной единице или занятом периоде
+     */
     public Payment create(String username, BookingForm form) {
         if (form.getDesiredStartAt() == null
                 || !form.getDesiredStartAt().isAfter(LocalDateTime.now())) {
@@ -82,6 +95,9 @@ public class BookingService {
     }
 
     @Transactional
+    /**
+     * Отменяет бронь; если бронь уже оплачена, инициирует возврат денег через платёжный шлюз.
+     */
     public void cancel(Long id, String username) {
         Booking booking = get(id);
         Client client = getClient(username);
@@ -102,6 +118,9 @@ public class BookingService {
     }
 
     @Transactional
+    /**
+     * Отмечает неявку клиента; допускается только после истечения времени ожидания.
+     */
     public void markNoShow(Long id) {
         Booking booking = bookingRepository.findByIdForUpdate(id)
                 .orElseThrow(() -> new DomainException("Бронь не найдена"));
@@ -120,6 +139,9 @@ public class BookingService {
      * брони и выдачи не должны пересекаться с ним.
      */
     @Transactional(readOnly = true)
+    /**
+     * Отклоняет период, если он пересекается с подтверждёнными бронями единицы.
+     */
     public void ensurePeriodFree(Long itemId, LocalDateTime start, LocalDateTime end,
                                  Long exceptBookingId) {
         List<Booking> reserved = bookingRepository

@@ -13,6 +13,9 @@ import ru.fa.sportrental.web.form.EquipmentForm;
 import java.util.List;
 import java.util.Set;
 
+/**
+ * Справочник инвентаря: поиск, карточки и доступность для брони.
+ */
 @Service
 public class CatalogService {
 
@@ -32,6 +35,9 @@ public class CatalogService {
     }
 
     @Transactional(readOnly = true)
+    /**
+     * Каталог с фильтрами по запросу, состоянию и категории.
+     */
     public List<EquipmentItem> search(String query, EquipmentStatus status,
                                       String sort, String direction) {
         return search(query, status, null, sort, direction);
@@ -51,6 +57,9 @@ public class CatalogService {
     }
 
     @Transactional(readOnly = true)
+    /**
+     * Единицы, доступные для онлайн-брони: не списанные и не на обслуживании.
+     */
     public List<EquipmentItem> bookableItems() {
         return itemRepository.findByStatusIn(
                 List.of(EquipmentStatus.AVAILABLE, EquipmentStatus.RENTED), Sort.by("name"));
@@ -68,6 +77,9 @@ public class CatalogService {
     }
 
     @Transactional
+    /**
+     * Создаёт новую карточку инвентаря по данным формы.
+     */
     public EquipmentItem create(EquipmentForm form) {
         String inventoryNumber = form.getInventoryNumber().trim().toUpperCase();
         if (itemRepository.existsByInventoryNumberIgnoreCase(inventoryNumber)) {
@@ -82,6 +94,9 @@ public class CatalogService {
     }
 
     @Transactional
+    /**
+     * Обновляет карточку инвентаря; прошлые аренды сохраняют снимок условий и не меняются.
+     */
     public EquipmentItem update(Long id, EquipmentForm form) {
         EquipmentItem item = getItem(id);
         try {

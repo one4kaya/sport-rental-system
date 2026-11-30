@@ -6,6 +6,9 @@ import org.springframework.format.annotation.DateTimeFormat;
 
 import java.time.LocalDateTime;
 
+/**
+ * Поля формы выдачи: клиент, единица, период и заявка.
+ */
 public class RentalForm {
 
     @NotNull(message = "Выберите клиента")

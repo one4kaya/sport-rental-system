@@ -9,6 +9,9 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 
+/**
+ * Карточка клиента с контактными данными и документом.
+ */
 @Entity
 @Table(name = "clients")
 public class Client {

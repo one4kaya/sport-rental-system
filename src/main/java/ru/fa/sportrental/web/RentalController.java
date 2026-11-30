@@ -26,6 +26,9 @@ import ru.fa.sportrental.web.form.ReturnForm;
 
 import java.time.LocalDateTime;
 
+/**
+ * Журнал аренд и операции выдачи и возврата.
+ */
 @Controller
 @RequestMapping("/rentals")
 public class RentalController {

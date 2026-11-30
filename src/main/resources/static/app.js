@@ -204,6 +204,7 @@ function renderLandingNav(solid, user) {
             <a class="kr-nav-link" href="#/" data-scroll="catalog-sec">Каталог</a>
             <a class="kr-nav-link" href="#/" data-scroll="conditions-sec">Условия</a>
             <a class="kr-nav-link" href="#/about">О проекте</a>
+            <a class="kr-nav-link" href="#/author">Об авторе</a>
         </div>
         <div class="kr-nav-right">
             ${user
@@ -558,10 +559,27 @@ function renderAbout(user) {
     <main id="main-content" style="padding:110px clamp(20px,7.5vw,130px) 72px">
         <div class="ws-panel" style="max-width:780px;margin:0 auto;padding:32px">
             <h1 style="margin:0 0 8px;font-family:'Tenor Sans',sans-serif;font-weight:400">О проекте YouRent</h1>
-            <p style="color:var(--ink-muted);margin:0 0 20px">YouRent — система автоматизации пункта проката спортивного инвентаря.</p>
-            <p><strong>Назначение:</strong> онлайн-бронирование снаряжения, учёт выдач под залог, расчёт стоимости и пени на основе снимка тарифа, приём оплат и возвратов.</p>
-            <p><strong>Стек:</strong> Java 21, Spring Boot 4.1, Spring Data JPA, Spring Security, Flyway, PostgreSQL 18, H2, JUnit 5 и автономный фронтенд на HTML5, CSS3 и ES6+.</p>
-            <p style="margin-bottom:0"><strong>Репозиторий:</strong> <a href="https://github.com/one4kaya/sport-rental-system" target="_blank" rel="noopener noreferrer">github.com/one4kaya/sport-rental-system</a></p>
+            <p style="color:var(--ink-muted);margin:0 0 20px">Информационно-справочная система пункта проката спортивного инвентаря.</p>
+            <p><strong>Автор:</strong> Николаев Тимофей Сергеевич, группа ТРПО24-2, Факультет ИТиАБД, Финансовый университет при Правительстве РФ.</p>
+            <p><strong>Серверный стек (папка program/):</strong> Java 21, Spring Boot 4.1, Spring Data JPA, Spring Security, Flyway, PostgreSQL 18, H2, JUnit 5 (23 интеграционных и модульных теста).</p>
+            <p style="margin-bottom:0"><strong>Контакт:</strong> <a href="mailto:timonniko@yandex.ru">timonniko@yandex.ru</a> · <a href="https://github.com/one4kaya/sport-rental-system" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+        </div>
+    </main>
+    ${renderFooter(user)}`;
+}
+
+function renderAuthor(user) {
+    return `
+    ${renderLandingNav(true, user)}
+    <main id="main-content" style="padding:110px clamp(20px,7.5vw,130px) 72px">
+        <div class="ws-panel" style="max-width:780px;margin:0 auto;padding:32px">
+            <h1 style="margin:0 0 8px;font-family:'Tenor Sans',sans-serif;font-weight:400">Об авторе</h1>
+            <p style="color:var(--ink-muted);margin:0 0 20px">Сведения о разработчике системы YouRent.</p>
+            <p><strong>ФИО:</strong> Николаев Тимофей Сергеевич.</p>
+            <p><strong>Учебное заведение:</strong> ФГОБУ ВО «Финансовый университет при Правительстве Российской Федерации», Факультет информационных технологий и анализа больших данных, направленность (профиль) «Технологии разработки программного обеспечения», группа ТРПО24-2, 3 курс.</p>
+            <p><strong>Контактные данные:</strong> <a href="mailto:timonniko@yandex.ru">timonniko@yandex.ru</a> · <a href="https://github.com/one4kaya/sport-rental-system" target="_blank" rel="noopener noreferrer">github.com/one4kaya</a></p>
+            <p><strong>Опыт работы с технологиями проекта:</strong> Java и экосистема Spring (Spring Boot, Spring MVC, Spring Data JPA, Spring Security) применялись в учебных проектах по программной инженерии; SQL и PostgreSQL использовались в лабораторных работах по базам данных; HTML, CSS и JavaScript осваивались в рамках дисциплины по веб-технологиям. Навыки сборки Maven и модульного тестирования JUnit получены в процессе выполнения курсовых работ.</p>
+            <p style="margin-bottom:0"><strong>Сроки работы над проектом:</strong> начало — 26.10.2026, завершение — 30.11.2026.</p>
         </div>
     </main>
     ${renderFooter(user)}`;
@@ -971,6 +989,7 @@ function renderFooter(user) {
         <div class="kr-footer-links">
             <a href="#/">Главная</a>
             <a href="#/about">О проекте</a>
+            <a href="#/author">Об авторе</a>
             ${user ? `<a href="#/dashboard">Кабинет</a>` : `<a href="#/login">Вход</a>`}
         </div>
     </footer>`;
@@ -1101,7 +1120,9 @@ const ROUTE_TITLES = {
     "/bookings": "YouRent · Заявки клиентов",
     "/equipment": "YouRent · Справочник инвентаря",
     "/clients": "YouRent · База клиентов",
-    "/users": "YouRent · Пользователи и роли"
+    "/users": "YouRent · Пользователи и роли",
+    "/about": "YouRent · О проекте",
+    "/author": "YouRent · Об авторе"
 };
 
 function render() {
@@ -1113,7 +1134,7 @@ function render() {
     document.body.className = "";
     if (path === "/" || path === "") document.body.className = "landing-body";
     else if (path === "/login" || path === "/register") document.body.className = "auth-body";
-    else if (user && path !== "/item" && path !== "/about") document.body.className = "workspace-body";
+    else if (user && path !== "/item" && path !== "/about" && path !== "/author") document.body.className = "workspace-body";
 
     let html = "";
     if (path === "/" || path === "") html = renderLanding(user);
@@ -1121,6 +1142,7 @@ function render() {
     else if (path === "/login") html = renderAuth("login", user);
     else if (path === "/register") html = renderAuth("register", user);
     else if (path === "/about") html = renderAbout(user);
+    else if (path === "/author") html = renderAuthor(user);
     else if (!user) { flash = { type: "err", text: "Войдите в аккаунт для доступа к разделу." }; html = renderAuth("login", null); }
     else if (path === "/dashboard") html = isStaff(user) ? renderStaffDashboard(user) : renderClientDashboard(user);
     else if (path === "/rentals" && isStaff(user)) html = renderRentalsTab(user);
@@ -1204,7 +1226,13 @@ document.addEventListener("click", (e) => {
     if (scrollBtn) {
         e.preventDefault();
         const target = document.getElementById(scrollBtn.dataset.scroll);
-        if (target) target.scrollIntoView({ behavior: "smooth" });
+        if (target) { target.scrollIntoView({ behavior: "smooth" }); return; }
+        const dest = scrollBtn.getAttribute("href") || "#/";
+        const scrollAfterRender = () => setTimeout(() => {
+            document.getElementById(scrollBtn.dataset.scroll)?.scrollIntoView({ behavior: "smooth" });
+        }, 300);
+        if (location.hash === dest) { render(); scrollAfterRender(); }
+        else { location.hash = dest; scrollAfterRender(); }
         return;
     }
 
@@ -1411,16 +1439,13 @@ function bindPageEvents(path, user) {
     const mobileOpen = document.getElementById("kr-mobile-open");
     if (mobileOpen) mobileOpen.addEventListener("click", () => {
         openModalDialog("Навигация YouRent", `
-            <div style="display:grid;gap:8px" id="dlg-mob-nav">
-                <a class="btn btn-outline" href="#/">Главная</a>
-                <a class="btn btn-outline" href="#/about">О проекте</a>
-                ${user ? `<a class="btn btn-primary" href="#/dashboard">Личный кабинет</a><button type="button" class="btn btn-danger-outline" data-action="logout">Выйти</button>`
-                    : `<a class="btn btn-primary" href="#/login">Войти</a>`}
-            </div>`, (dlg) => {
-            dlg.querySelectorAll("#dlg-mob-nav a, #dlg-mob-nav button").forEach(el => {
-                el.addEventListener("click", () => dlg.close());
-            });
-        });
+            <div style="display:grid;gap:8px">
+                <a class="btn btn-outline" href="#/" onclick="this.closest('dialog').close()">Главная</a>
+                <a class="btn btn-outline" href="#/about" onclick="this.closest('dialog').close()">О проекте</a>
+                <a class="btn btn-outline" href="#/author" onclick="this.closest('dialog').close()">Об авторе</a>
+                ${user ? `<a class="btn btn-primary" href="#/dashboard" onclick="this.closest('dialog').close()">Личный кабинет</a><button type="button" class="btn btn-danger-outline" data-action="logout" onclick="this.closest('dialog').close()">Выйти</button>`
+                    : `<a class="btn btn-primary" href="#/login" onclick="this.closest('dialog').close()">Войти</a>`}
+            </div>`);
     });
 
     // Detail page booking calculator & submit

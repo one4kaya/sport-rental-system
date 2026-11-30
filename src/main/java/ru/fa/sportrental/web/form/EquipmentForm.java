@@ -8,6 +8,9 @@ import ru.fa.sportrental.domain.EquipmentStatus;
 
 import java.math.BigDecimal;
 
+/**
+ * Поля формы карточки инвентаря.
+ */
 public class EquipmentForm {
 
     @NotBlank(message = "Укажите инвентарный номер")

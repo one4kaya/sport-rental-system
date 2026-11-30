@@ -15,6 +15,9 @@ import java.math.BigDecimal;
 import java.time.Duration;
 import java.util.List;
 
+/**
+ * Сводные показатели пункта: состояния, выручка и среднее ожидание выдачи.
+ */
 @Service
 public class StatisticsService {
 
@@ -37,6 +40,9 @@ public class StatisticsService {
     }
 
     @Transactional(readOnly = true)
+    /**
+     * Сводка состояния пункта: единицы по статусам, клиенты, открытые аренды, ожидающие брони, выручка и среднее ожидание выдачи.
+     */
     public DashboardStatistics dashboard() {
         long availableItems = itemRepository.countByStatus(EquipmentStatus.AVAILABLE);
         long rentedItems = itemRepository.countByStatus(EquipmentStatus.RENTED);

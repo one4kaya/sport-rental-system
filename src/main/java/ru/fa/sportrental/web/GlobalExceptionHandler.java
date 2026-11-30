@@ -10,6 +10,9 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import ru.fa.sportrental.service.DomainException;
 
+/**
+ * Преобразование ожидаемых исключений в понятные сообщения для пользователя.
+ */
 @ControllerAdvice
 public class GlobalExceptionHandler {
 

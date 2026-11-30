@@ -7,6 +7,9 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
+/**
+ * Категория инвентаря для группировки единиц по назначению.
+ */
 @Entity
 @Table(name = "equipment_categories")
 public class EquipmentCategory {

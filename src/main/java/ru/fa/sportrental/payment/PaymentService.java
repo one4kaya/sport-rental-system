@@ -35,6 +35,9 @@ public class PaymentService {
     }
 
     @Transactional
+    /**
+     * Создаёт платёж через шлюз и сохраняет его с ключом идемпотентности.
+     */
     public Payment createPaymentFor(Booking booking) {
         paymentRepository.findByBookingId(booking.getId()).ifPresent(existing -> {
             throw new DomainException("По заявке уже создан платёж");
@@ -52,6 +55,9 @@ public class PaymentService {
     }
 
     @Transactional
+    /**
+     * Обрабатывает уведомление об успешной оплате: подтверждает бронь; повторное уведомление не меняет состояние.
+     */
     public void handleSucceeded(String providerPaymentId) {
         Payment payment = lockByProviderId(providerPaymentId);
         if (payment.getStatus() == PaymentStatus.SUCCEEDED) {
@@ -65,6 +71,9 @@ public class PaymentService {
     }
 
     @Transactional
+    /**
+     * Обрабатывает уведомление об отмене платежа провайдером.
+     */
     public void handleCancelled(String providerPaymentId) {
         Payment payment = lockByProviderId(providerPaymentId);
         if (payment.getStatus() != PaymentStatus.PENDING) {
@@ -78,6 +87,9 @@ public class PaymentService {
     }
 
     @Transactional
+    /**
+     * Возвращает деньги по оплаченной брони и фиксирует статус возврата.
+     */
     public void refundFor(Booking booking) {
         Payment payment = paymentRepository.findByBookingId(booking.getId())
                 .orElseThrow(() -> new DomainException("Платёж по заявке не найден"));

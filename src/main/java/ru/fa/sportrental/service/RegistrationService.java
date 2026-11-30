@@ -10,6 +10,9 @@ import ru.fa.sportrental.repository.ClientRepository;
 import ru.fa.sportrental.repository.UserAccountRepository;
 import ru.fa.sportrental.web.form.RegistrationForm;
 
+/**
+ * Регистрация клиента с созданием учётной записи и карточки.
+ */
 @Service
 public class RegistrationService {
 
@@ -26,6 +29,9 @@ public class RegistrationService {
     }
 
     @Transactional
+    /**
+     * Регистрирует клиента: хеширует пароль и создаёт учётную запись с карточкой клиента.
+     */
     public void register(RegistrationForm form) {
         if (userRepository.existsByUsernameIgnoreCase(form.getUsername().trim())) {
             throw new DomainException("Этот логин уже занят");

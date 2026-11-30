@@ -9,6 +9,9 @@ import ru.fa.sportrental.repository.UserAccountRepository;
 
 import java.util.List;
 
+/**
+ * Управление учётными записями: назначение ролей и блокировка.
+ */
 @Service
 public class AdminService {
 
@@ -24,6 +27,9 @@ public class AdminService {
     }
 
     @Transactional
+    /**
+     * Назначает роль и блокирует или разблокирует учётную запись; действие над собственной записью отклоняется.
+     */
     public void updateAccess(Long userId, Role role, boolean enabled, String currentUsername) {
         UserAccount user = userRepository.findById(userId)
                 .orElseThrow(() -> new DomainException("Пользователь не найден"));

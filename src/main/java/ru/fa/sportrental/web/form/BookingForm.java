@@ -8,6 +8,9 @@ import org.springframework.format.annotation.DateTimeFormat;
 
 import java.time.LocalDateTime;
 
+/**
+ * Поля формы новой брони.
+ */
 public class BookingForm {
 
     @NotNull(message = "Выберите инвентарь")

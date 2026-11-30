@@ -8,6 +8,9 @@ import ru.fa.sportrental.domain.EquipmentStatus;
 
 import java.time.LocalDateTime;
 
+/**
+ * Поля формы приёма возврата.
+ */
 public class ReturnForm {
 
     @NotNull(message = "Укажите фактическое время возврата")

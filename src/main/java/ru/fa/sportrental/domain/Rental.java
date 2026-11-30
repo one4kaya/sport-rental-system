@@ -15,6 +15,9 @@ import jakarta.persistence.Table;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
+/**
+ * Аренда со снимком условий выдачи и итогами возврата.
+ */
 @Entity
 @Table(name = "rentals")
 public class Rental {
@@ -76,6 +79,9 @@ public class Rental {
         this.depositSnapshot = depositSnapshot;
     }
 
+    /**
+     * Завершает аренду: фиксирует фактическое время, стоимость, доплату и примечание о состоянии.
+     */
     public void complete(LocalDateTime returnedAt, BigDecimal rentalAmount,
                          BigDecimal penaltyAmount, String returnConditionNote) {
         if (status != RentalStatus.OPEN) {

@@ -1,5 +1,8 @@
 package ru.fa.sportrental.domain;
 
+/**
+ * Роли пользователей: клиент, сотрудник, администратор.
+ */
 public enum Role {
     ADMIN("Администратор"),
     EMPLOYEE("Сотрудник"),

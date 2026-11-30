@@ -10,6 +10,9 @@ import ru.fa.sportrental.domain.Client;
 import java.util.List;
 import java.util.Optional;
 
+/**
+ * Запросы к карточкам клиентов.
+ */
 public interface ClientRepository extends JpaRepository<Client, Long> {
 
     @Override

@@ -7,6 +7,9 @@ import org.springframework.web.bind.annotation.RequestParam;
 import ru.fa.sportrental.domain.EquipmentStatus;
 import ru.fa.sportrental.service.CatalogService;
 
+/**
+ * Публичный каталог инвентаря с фильтрами.
+ */
 @Controller
 public class CatalogController {
 

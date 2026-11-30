@@ -15,6 +15,9 @@ import jakarta.persistence.Table;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
+/**
+ * Платёж по брони с ключом идемпотентности и состоянием у провайдера.
+ */
 @Entity
 @Table(name = "payments")
 public class Payment {

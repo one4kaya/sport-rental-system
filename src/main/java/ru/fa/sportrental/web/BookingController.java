@@ -22,6 +22,9 @@ import ru.fa.sportrental.web.form.BookingForm;
 
 import java.time.LocalDateTime;
 
+/**
+ * Брони клиента: создание, оплата, отмена и просмотр.
+ */
 @Controller
 @RequestMapping("/bookings")
 public class BookingController {

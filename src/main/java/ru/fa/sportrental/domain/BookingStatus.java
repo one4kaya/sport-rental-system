@@ -1,5 +1,8 @@
 package ru.fa.sportrental.domain;
 
+/**
+ * Состояния заявки: ожидание оплаты, подтверждение, отмена и неявка.
+ */
 public enum BookingStatus {
     PENDING("Ожидает оплаты"),
     APPROVED("Подтверждена оплатой"),

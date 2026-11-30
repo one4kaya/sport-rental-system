@@ -1,5 +1,8 @@
 package ru.fa.sportrental.domain;
 
+/**
+ * Состояния аренды: открыта и завершена.
+ */
 public enum RentalStatus {
     OPEN("Активна"),
     RETURNED("Завершена"),

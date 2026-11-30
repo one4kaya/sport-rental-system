@@ -15,6 +15,9 @@ import jakarta.persistence.Version;
 
 import java.math.BigDecimal;
 
+/**
+ * Отдельная единица инвентаря: инвентарный номер, тариф, залог и текущее состояние.
+ */
 @Entity
 @Table(name = "equipment_items")
 public class EquipmentItem {

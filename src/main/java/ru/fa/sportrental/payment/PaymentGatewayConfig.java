@@ -7,6 +7,9 @@ import ru.fa.sportrental.payment.DemoPaymentGateway;
 import ru.fa.sportrental.payment.PaymentGateway;
 import ru.fa.sportrental.payment.YookassaGateway;
 
+/**
+ * Выбор платёжного шлюза: провайдер при заданных ключах, иначе демонстрационный.
+ */
 @Configuration
 public class PaymentGatewayConfig {
 

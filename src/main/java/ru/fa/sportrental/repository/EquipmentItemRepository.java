@@ -14,6 +14,9 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 
+/**
+ * Запросы к единицам инвентаря, включая выборку с блокировкой строки.
+ */
 public interface EquipmentItemRepository extends JpaRepository<EquipmentItem, Long> {
 
     @Override

@@ -5,6 +5,9 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
+/**
+ * Поля формы карточки клиента.
+ */
 public class ClientForm {
 
     @NotBlank(message = "Укажите ФИО клиента")

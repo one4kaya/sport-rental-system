@@ -13,6 +13,9 @@ import ru.fa.sportrental.domain.Role;
 import ru.fa.sportrental.service.AdminService;
 import ru.fa.sportrental.service.DomainException;
 
+/**
+ * Раздел администрирования пользователей.
+ */
 @Controller
 @RequestMapping("/admin")
 public class AdminController {

@@ -9,6 +9,9 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
+/**
+ * Учётная запись с логином, хешем пароля, ролью и признаком блокировки.
+ */
 @Entity
 @Table(name = "users")
 public class UserAccount {

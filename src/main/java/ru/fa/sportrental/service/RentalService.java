@@ -23,6 +23,9 @@ import java.math.BigDecimal;
 import java.util.List;
 import java.util.Set;
 
+/**
+ * Сценарии проката: выдача, возврат и привязка оплаченной заявки в одной транзакции.
+ */
 @Service
 public class RentalService {
 
@@ -53,6 +56,9 @@ public class RentalService {
     }
 
     @Transactional(readOnly = true)
+    /**
+     * Журнал аренд с поиском по связанным полям и сортировкой из белого списка.
+     */
     public List<Rental> search(String query, RentalStatus status, String sort, String direction) {
         Sort sorting = sortParser.parse(sort, direction, SORT_FIELDS, "startAt");
         if (sort == null || sort.isBlank()) {
@@ -62,6 +68,9 @@ public class RentalService {
     }
 
     @Transactional(readOnly = true)
+    /**
+     * История аренд клиента по имени его учётной записи.
+     */
     public List<Rental> clientHistory(String username) {
         Client client = clientRepository.findByUserUsername(username)
                 .orElseThrow(() -> new DomainException("Профиль клиента не найден"));
@@ -69,12 +78,22 @@ public class RentalService {
     }
 
     @Transactional(readOnly = true)
+    /**
+     * Открытая аренда по идентификатору для экрана приёмки возврата.
+     */
     public Rental get(Long id) {
         return rentalRepository.findById(id)
                 .orElseThrow(() -> new DomainException("Запись об аренде не найдена"));
     }
 
     @Transactional
+    /**
+     * Оформляет выдачу: блокирует единицу, повторно проверяет доступность и создаёт аренду со снимком тарифа и залога.
+     * @param form данные формы выдачи
+     * @param employeeUsername логин сотрудника, оформляющего операцию
+     * @return сохранённая аренда
+     * @throws DomainException при недоступности инвентаря, занятом периоде или некорректных данных
+     */
     public Rental issue(RentalForm form, String employeeUsername) {
         if (form.getStartAt() == null || form.getDueAt() == null
                 || !form.getDueAt().isAfter(form.getStartAt())) {
@@ -100,6 +119,9 @@ public class RentalService {
         return rentalRepository.save(rental);
     }
 
+    /**
+     * Связывает выдачу с оплаченной заявкой и фиксирует момент её использования; чужая или уже использованная заявка отклоняется.
+     */
     private void markBookingIssued(RentalForm form, Client client, EquipmentItem item) {
         if (form.getBookingId() == null) {
             return;
@@ -120,6 +142,12 @@ public class RentalService {
     }
 
     @Transactional
+    /**
+     * Принимает возврат: рассчитывает сумму, завершает аренду и переводит единицу в состояние по итогам осмотра.
+     * @param rentalId идентификатор открытой аренды
+     * @param form время возврата, итог осмотра и примечание
+     * @return завершённая аренда с итоговыми суммами
+     */
     public Rental acceptReturn(Long rentalId, ReturnForm form) {
         Rental rental = rentalRepository.findByIdForUpdate(rentalId)
                 .orElseThrow(() -> new DomainException("Активная аренда не найдена"));

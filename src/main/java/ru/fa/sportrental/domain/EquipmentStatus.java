@@ -1,5 +1,8 @@
 package ru.fa.sportrental.domain;
 
+/**
+ * Состояния единицы: доступна, выдана, на обслуживании, списана.
+ */
 public enum EquipmentStatus {
     AVAILABLE("Доступен"),
     RENTED("Выдан"),

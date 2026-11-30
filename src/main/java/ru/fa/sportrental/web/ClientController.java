@@ -16,6 +16,9 @@ import ru.fa.sportrental.service.ClientService;
 import ru.fa.sportrental.service.DomainException;
 import ru.fa.sportrental.web.form.ClientForm;
 
+/**
+ * Справочник клиентов для сотрудника и администратора.
+ */
 @Controller
 @RequestMapping("/clients")
 public class ClientController {

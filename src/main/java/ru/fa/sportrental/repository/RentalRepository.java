@@ -14,6 +14,9 @@ import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
 
+/**
+ * Запросы к арендам: поиск по связанным полям, агрегаты выручки, блокировка строки.
+ */
 public interface RentalRepository extends JpaRepository<Rental, Long> {
 
     @Override

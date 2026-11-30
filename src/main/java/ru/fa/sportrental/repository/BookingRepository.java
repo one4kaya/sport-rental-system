@@ -13,6 +13,9 @@ import ru.fa.sportrental.domain.BookingStatus;
 import java.util.List;
 import java.util.Optional;
 
+/**
+ * Запросы к заявкам: поиск, блокировка строк и проверка пересечений периода.
+ */
 public interface BookingRepository extends JpaRepository<Booking, Long> {
 
     @Override

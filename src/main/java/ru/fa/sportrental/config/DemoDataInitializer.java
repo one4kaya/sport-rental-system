@@ -23,6 +23,9 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
 
+/**
+ * Первоначальное заполнение справочников при отсутствии данных.
+ */
 @Component
 @Profile("demo")
 public class DemoDataInitializer implements CommandLineRunner {

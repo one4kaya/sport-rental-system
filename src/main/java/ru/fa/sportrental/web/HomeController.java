@@ -15,6 +15,9 @@ import ru.fa.sportrental.service.StatisticsService;
 
 import java.util.List;
 
+/**
+ * Главная и служебные страницы приложения.
+ */
 @Controller
 public class HomeController {
 

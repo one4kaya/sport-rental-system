@@ -10,6 +10,9 @@ import ru.fa.sportrental.web.form.ClientForm;
 import java.util.List;
 import java.util.Set;
 
+/**
+ * Ведение карточек клиентов.
+ */
 @Service
 public class ClientService {
 
@@ -24,6 +27,9 @@ public class ClientService {
     }
 
     @Transactional(readOnly = true)
+    /**
+     * Список клиентов с поиском и сортировкой.
+     */
     public List<Client> search(String query, String sort, String direction) {
         Sort sorting = sortParser.parse(sort, direction, SORT_FIELDS, "fullName");
         String normalized = query == null ? "" : query.trim();
@@ -45,6 +51,9 @@ public class ClientService {
     }
 
     @Transactional
+    /**
+     * Создаёт карточку клиента по данным формы.
+     */
     public Client create(ClientForm form) {
         validateUnique(form);
         return clientRepository.save(new Client(form.getFullName().trim(), form.getPhone().trim(),
@@ -52,6 +61,9 @@ public class ClientService {
     }
 
     @Transactional
+    /**
+     * Обновляет карточку клиента.
+     */
     public Client update(Long id, ClientForm form) {
         Client client = get(id);
         client.setFullName(form.getFullName().trim());
